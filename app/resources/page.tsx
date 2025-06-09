@@ -1,0 +1,658 @@
+"use client"
+
+import {
+  BookOpen,
+  FileText,
+  Video,
+  Download,
+  ExternalLink,
+  AlertTriangle,
+  Target,
+  CheckCircle,
+  TrendingDown,
+  Star,
+  Globe,
+  Award,
+  Database,
+} from "lucide-react"
+import { FloatingElements3D } from "@/components/3d-floating-elements"
+
+export default function Resources() {
+  const guides = [
+    {
+      title: "Getting Started with RECHK",
+      description: "Learn how to upload and analyze your first research paper",
+      type: "guide",
+      readTime: "5 min read",
+      category: "Beginner",
+    },
+    {
+      title: "Understanding Your Analysis Results",
+      description: "Comprehensive guide to interpreting all metrics and scores",
+      type: "guide",
+      readTime: "8 min read",
+      category: "Analysis",
+    },
+    {
+      title: "Improving Your Manuscript Quality",
+      description: "Step-by-step strategies to enhance your paper's publication readiness",
+      type: "guide",
+      readTime: "12 min read",
+      category: "Advanced",
+    },
+    {
+      title: "Academic Writing Best Practices",
+      description: "Essential guidelines for writing high-quality research papers",
+      type: "guide",
+      readTime: "10 min read",
+      category: "Writing",
+    },
+  ]
+
+  const templates = [
+    {
+      title: "Research Paper Template - Science",
+      description: "Standard template for scientific research papers",
+      format: "DOCX",
+      category: "Science",
+    },
+    {
+      title: "Research Paper Template - Humanities",
+      description: "Template optimized for humanities research",
+      format: "DOCX",
+      category: "Humanities",
+    },
+    {
+      title: "Literature Review Template",
+      description: "Structured template for comprehensive literature reviews",
+      format: "DOCX",
+      category: "General",
+    },
+  ]
+
+  const videos = [
+    {
+      title: "RECHK Platform Overview",
+      description: "Complete walkthrough of all platform features",
+      duration: "10:30",
+      category: "Tutorial",
+    },
+    {
+      title: "Interpreting Analysis Results",
+      description: "How to read and act on your analysis dashboard",
+      duration: "8:45",
+      category: "Tutorial",
+    },
+    {
+      title: "Best Practices for Academic Writing",
+      description: "Expert tips for writing high-quality research papers",
+      duration: "15:20",
+      category: "Educational",
+    },
+  ]
+
+  const journals = {
+    Q1: [
+      {
+        name: "Nature",
+        impactFactor: "64.8",
+        field: "Multidisciplinary Science",
+        publisher: "Nature Publishing Group",
+      },
+      { name: "Science", impactFactor: "56.9", field: "Multidisciplinary Science", publisher: "AAAS" },
+      { name: "Cell", impactFactor: "66.9", field: "Cell Biology", publisher: "Elsevier" },
+      { name: "The Lancet", impactFactor: "202.7", field: "Medicine", publisher: "Elsevier" },
+      { name: "Nature Medicine", impactFactor: "87.2", field: "Medicine", publisher: "Nature Publishing Group" },
+      {
+        name: "Nature Biotechnology",
+        impactFactor: "68.2",
+        field: "Biotechnology",
+        publisher: "Nature Publishing Group",
+      },
+    ],
+    Q2: [
+      { name: "PLOS ONE", impactFactor: "3.7", field: "Multidisciplinary Science", publisher: "PLOS" },
+      {
+        name: "Scientific Reports",
+        impactFactor: "4.6",
+        field: "Multidisciplinary Science",
+        publisher: "Nature Publishing Group",
+      },
+      { name: "Journal of Biological Chemistry", impactFactor: "5.6", field: "Biochemistry", publisher: "ASBMB" },
+      {
+        name: "Bioinformatics",
+        impactFactor: "6.9",
+        field: "Computational Biology",
+        publisher: "Oxford University Press",
+      },
+      {
+        name: "IEEE Transactions on Pattern Analysis",
+        impactFactor: "24.3",
+        field: "Computer Science",
+        publisher: "IEEE",
+      },
+      {
+        name: "Journal of Machine Learning Research",
+        impactFactor: "6.0",
+        field: "Machine Learning",
+        publisher: "JMLR",
+      },
+    ],
+    Q3: [
+      { name: "BMC Bioinformatics", impactFactor: "3.3", field: "Bioinformatics", publisher: "BMC" },
+      { name: "Frontiers in Psychology", impactFactor: "4.2", field: "Psychology", publisher: "Frontiers Media" },
+      {
+        name: "International Journal of Molecular Sciences",
+        impactFactor: "6.2",
+        field: "Biochemistry",
+        publisher: "MDPI",
+      },
+      { name: "Applied Sciences", impactFactor: "2.8", field: "Engineering", publisher: "MDPI" },
+      { name: "Sustainability", impactFactor: "3.9", field: "Environmental Science", publisher: "MDPI" },
+      { name: "Sensors", impactFactor: "3.9", field: "Engineering", publisher: "MDPI" },
+    ],
+    Q4: [
+      {
+        name: "International Journal of Environmental Research",
+        impactFactor: "4.8",
+        field: "Environmental Science",
+        publisher: "Springer",
+      },
+      {
+        name: "Journal of King Saud University - Science",
+        impactFactor: "3.8",
+        field: "Multidisciplinary Science",
+        publisher: "Elsevier",
+      },
+      { name: "Heliyon", impactFactor: "4.0", field: "Multidisciplinary Science", publisher: "Elsevier" },
+      { name: "Cogent Engineering", impactFactor: "2.2", field: "Engineering", publisher: "Taylor & Francis" },
+      { name: "Open Chemistry", impactFactor: "2.0", field: "Chemistry", publisher: "De Gruyter" },
+      { name: "Open Physics", impactFactor: "1.9", field: "Physics", publisher: "De Gruyter" },
+    ],
+  }
+
+  const preprintServers = [
+    {
+      name: "arXiv",
+      description: "Physics, Mathematics, Computer Science, Quantitative Biology, Statistics",
+      url: "arxiv.org",
+      submissions: "200,000+ annually",
+      field: "STEM",
+      established: "1991",
+    },
+    {
+      name: "bioRxiv",
+      description: "Biology and Life Sciences preprint server",
+      url: "biorxiv.org",
+      submissions: "50,000+ annually",
+      field: "Biology",
+      established: "2013",
+    },
+    {
+      name: "medRxiv",
+      description: "Medical and Health Sciences preprint server",
+      url: "medrxiv.org",
+      submissions: "30,000+ annually",
+      field: "Medicine",
+      established: "2019",
+    },
+    {
+      name: "ChemRxiv",
+      description: "Chemistry preprint server",
+      url: "chemrxiv.org",
+      submissions: "10,000+ annually",
+      field: "Chemistry",
+      established: "2017",
+    },
+    {
+      name: "SSRN",
+      description: "Social Sciences Research Network",
+      url: "ssrn.com",
+      submissions: "100,000+ annually",
+      field: "Social Sciences",
+      established: "1994",
+    },
+    {
+      name: "Research Square",
+      description: "Multidisciplinary preprint platform",
+      url: "researchsquare.com",
+      submissions: "25,000+ annually",
+      field: "Multidisciplinary",
+      established: "2018",
+    },
+  ]
+
+  const metrics = [
+    {
+      title: "AI Score",
+      icon: Target,
+      color: "from-purple-500 to-purple-600",
+      description: "Measures the likelihood that content in your paper was generated by artificial intelligence tools.",
+      whatItIs:
+        "The AI Score represents the percentage of your paper that our algorithms detect as potentially AI-generated content. This includes text that may have been created using tools like ChatGPT, GPT-4, or other language models.",
+      whyItMatters:
+        "Many academic institutions and journals now prohibit or restrict the use of AI-generated content. A high AI score can lead to rejection or academic misconduct allegations.",
+      howToReduce: [
+        "Write content in your own words and voice",
+        "Use AI tools only for brainstorming or editing, not content generation",
+        "Paraphrase and rewrite any AI-assisted content thoroughly",
+        "Add personal insights and original analysis",
+        "Ensure your writing style is consistent throughout the paper",
+      ],
+      acceptableRange:
+        "Below 10% is generally acceptable, 10-20% requires attention, above 20% needs significant revision.",
+    },
+    {
+      title: "Plagiarism Score",
+      icon: AlertTriangle,
+      color: "from-red-500 to-red-600",
+      description:
+        "Detects similarities between your paper and existing published works, indicating potential plagiarism.",
+      whatItIs:
+        "The Plagiarism Score shows the percentage of your paper that matches existing sources in academic databases, web content, and published literature. It identifies both intentional and unintentional plagiarism.",
+      whyItMatters:
+        "Plagiarism is a serious academic offense that can result in paper rejection, academic penalties, or damage to your reputation. Even unintentional plagiarism can have severe consequences.",
+      howToReduce: [
+        "Always cite sources properly using the required citation style",
+        "Paraphrase information in your own words rather than copying",
+        "Use quotation marks for direct quotes and cite the source",
+        "Keep detailed notes of all sources during research",
+        "Use plagiarism detection tools before submission",
+      ],
+      acceptableRange: "Below 15% is typically acceptable, 15-25% needs review, above 25% requires major revision.",
+    },
+    {
+      title: "Referencing Quality",
+      icon: BookOpen,
+      color: "from-blue-500 to-blue-600",
+      description: "Evaluates the quality, relevance, and proper formatting of your citations and references.",
+      whatItIs:
+        "Referencing Quality assesses how well you've cited sources, the relevance of your references, citation formatting accuracy, and the currency of your sources.",
+      whyItMatters:
+        "Proper referencing demonstrates academic integrity, supports your arguments, and allows readers to verify your claims. Poor referencing can lead to rejection or credibility issues.",
+      howToReduce: [
+        "Use recent, peer-reviewed sources (within 5-10 years)",
+        "Follow the exact citation style required by your target journal",
+        "Ensure all in-text citations have corresponding reference entries",
+        "Use reference management tools like Zotero or Mendeley",
+        "Include a diverse range of high-quality sources",
+      ],
+      acceptableRange: "Above 80% is excellent, 60-80% is good, below 60% needs improvement.",
+    },
+    {
+      title: "Formatting Standards",
+      icon: FileText,
+      color: "from-green-500 to-green-600",
+      description: "Checks adherence to academic formatting standards including structure, layout, and presentation.",
+      whatItIs:
+        "Formatting Standards evaluate your paper's structure, heading hierarchy, font consistency, spacing, margins, figure/table formatting, and overall presentation quality.",
+      whyItMatters:
+        "Proper formatting shows professionalism and attention to detail. Many journals have strict formatting requirements, and poor formatting can lead to immediate rejection.",
+      howToReduce: [
+        "Follow your target journal's author guidelines exactly",
+        "Use consistent heading styles and numbering",
+        "Ensure proper spacing, margins, and font usage",
+        "Format tables and figures according to standards",
+        "Use journal templates when available",
+      ],
+      acceptableRange: "Above 90% is excellent, 70-90% is acceptable, below 70% needs significant improvement.",
+    },
+  ]
+
+  const getTierColor = (tier: string) => {
+    switch (tier) {
+      case "Q1":
+        return "from-emerald-500 to-emerald-600"
+      case "Q2":
+        return "from-blue-500 to-blue-600"
+      case "Q3":
+        return "from-amber-500 to-amber-600"
+      case "Q4":
+        return "from-slate-500 to-slate-600"
+      default:
+        return "from-gray-500 to-gray-600"
+    }
+  }
+
+  const getTierBadgeColor = (tier: string) => {
+    switch (tier) {
+      case "Q1":
+        return "bg-emerald-100 text-emerald-800"
+      case "Q2":
+        return "bg-blue-100 text-blue-800"
+      case "Q3":
+        return "bg-amber-100 text-amber-800"
+      case "Q4":
+        return "bg-slate-100 text-slate-800"
+      default:
+        return "bg-gray-100 text-gray-800"
+    }
+  }
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
+      <FloatingElements3D />
+
+      <div className="max-w-7xl mx-auto py-12 px-4 relative z-10">
+        <div className="text-center mb-12">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-800 to-blue-600 bg-clip-text text-transparent mb-4">
+            Academic Resources & Journal Directory
+          </h1>
+          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+            Comprehensive resources to understand your analysis results, improve your research papers, and find the
+            right journals for publication
+          </p>
+        </div>
+
+        {/* Journal Directory Section */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-slate-800 mb-8 flex items-center">
+            <Award className="h-8 w-8 mr-3 text-blue-600" />
+            Journal Directory by Quartile
+          </h2>
+
+          {Object.entries(journals).map(([tier, journalList]) => (
+            <div key={tier} className="mb-12">
+              <div className="flex items-center mb-6">
+                <div
+                  className={`bg-gradient-to-r ${getTierColor(tier)} rounded-full w-12 h-12 flex items-center justify-center mr-4`}
+                >
+                  <span className="text-white font-bold text-lg">{tier}</span>
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-slate-800">{tier} Journals</h3>
+                  <p className="text-slate-600">
+                    {tier === "Q1" && "Top-tier journals with highest impact factors and prestige"}
+                    {tier === "Q2" && "High-quality journals with strong reputation and good impact factors"}
+                    {tier === "Q3" && "Reputable journals with moderate impact factors"}
+                    {tier === "Q4" && "Emerging and specialized journals with growing impact"}
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {journalList.map((journal, index) => (
+                  <div
+                    key={index}
+                    className="bg-white/90 backdrop-blur-lg rounded-xl shadow-lg border border-white/20 p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+                  >
+                    <div className="flex items-start justify-between mb-4">
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${getTierBadgeColor(tier)}`}>
+                        {tier}
+                      </span>
+                      <div className="flex items-center gap-1">
+                        <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                        <span className="text-sm font-bold text-slate-700">{journal.impactFactor}</span>
+                      </div>
+                    </div>
+
+                    <h4 className="text-lg font-bold text-slate-800 mb-2">{journal.name}</h4>
+                    <p className="text-sm text-slate-600 mb-2">{journal.field}</p>
+                    <p className="text-xs text-slate-500 mb-4">Published by {journal.publisher}</p>
+
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs text-slate-500">Impact Factor</span>
+                      <span className="text-sm font-bold text-blue-600">{journal.impactFactor}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
+        {/* Preprint Servers Section */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-slate-800 mb-8 flex items-center">
+            <Database className="h-8 w-8 mr-3 text-green-600" />
+            Preprint Servers
+          </h2>
+          <p className="text-lg text-slate-600 mb-8 max-w-4xl">
+            Preprint servers allow researchers to share their work before peer review, enabling rapid dissemination of
+            research findings and early feedback from the scientific community.
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {preprintServers.map((server, index) => (
+              <div
+                key={index}
+                className="bg-white/90 backdrop-blur-lg rounded-xl shadow-lg border border-white/20 p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-105"
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-full w-12 h-12 flex items-center justify-center">
+                    <Globe className="text-white w-6 h-6" />
+                  </div>
+                  <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">
+                    {server.field}
+                  </span>
+                </div>
+
+                <h4 className="text-xl font-bold text-slate-800 mb-2">{server.name}</h4>
+                <p className="text-sm text-slate-600 mb-4">{server.description}</p>
+
+                <div className="space-y-2 text-xs text-slate-500 mb-4">
+                  <div className="flex justify-between">
+                    <span>Established:</span>
+                    <span className="font-medium">{server.established}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Submissions:</span>
+                    <span className="font-medium">{server.submissions}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>URL:</span>
+                    <span className="font-medium text-blue-600">{server.url}</span>
+                  </div>
+                </div>
+
+                <button className="w-full bg-gradient-to-r from-green-500 to-green-600 text-white py-2 px-4 rounded-lg hover:from-green-600 hover:to-green-700 transition-all duration-300 flex items-center justify-center gap-2">
+                  <ExternalLink className="h-4 w-4" />
+                  Visit Platform
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Understanding Metrics Section */}
+        <section className="mb-16">
+          <h2 className="text-3xl font-bold text-slate-800 mb-8 flex items-center">
+            <Target className="h-8 w-8 mr-3 text-blue-600" />
+            Understanding Your Analysis Metrics
+          </h2>
+          <div className="space-y-8">
+            {metrics.map((metric, index) => {
+              const Icon = metric.icon
+              return (
+                <div
+                  key={index}
+                  className="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-8"
+                >
+                  <div className="flex items-start gap-6">
+                    <div
+                      className={`bg-gradient-to-r ${metric.color} rounded-full w-16 h-16 flex items-center justify-center flex-shrink-0`}
+                    >
+                      <Icon className="text-white w-8 h-8" />
+                    </div>
+                    <div className="flex-1">
+                      <h3 className="text-2xl font-bold text-slate-800 mb-3">{metric.title}</h3>
+                      <p className="text-slate-600 mb-6">{metric.description}</p>
+
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                          <h4 className="text-lg font-semibold text-slate-800 mb-3">What It Is</h4>
+                          <p className="text-slate-600 text-sm leading-relaxed">{metric.whatItIs}</p>
+                        </div>
+
+                        <div>
+                          <h4 className="text-lg font-semibold text-slate-800 mb-3">Why It Matters</h4>
+                          <p className="text-slate-600 text-sm leading-relaxed">{metric.whyItMatters}</p>
+                        </div>
+                      </div>
+
+                      <div className="mt-6">
+                        <h4 className="text-lg font-semibold text-slate-800 mb-3 flex items-center">
+                          <TrendingDown className="h-5 w-5 mr-2 text-green-600" />
+                          How to Improve
+                        </h4>
+                        <ul className="space-y-2">
+                          {metric.howToReduce.map((tip, tipIndex) => (
+                            <li key={tipIndex} className="flex items-start gap-2 text-sm text-slate-600">
+                              <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
+                              <span>{tip}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-4 p-4 bg-slate-50 rounded-lg">
+                        <h5 className="font-semibold text-slate-800 text-sm mb-1">Acceptable Range:</h5>
+                        <p className="text-slate-600 text-sm">{metric.acceptableRange}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </section>
+
+        {/* Guides Section */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+            <BookOpen className="h-6 w-6 mr-2 text-blue-600" />
+            User Guides
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {guides.map((guide, index) => (
+              <div
+                key={index}
+                className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
+                    {guide.category}
+                  </span>
+                  <span className="text-sm text-slate-500">{guide.readTime}</span>
+                </div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">{guide.title}</h3>
+                <p className="text-slate-600 mb-4">{guide.description}</p>
+                <button className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                  Read Guide
+                  <ExternalLink className="h-4 w-4 ml-1" />
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Templates Section */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+            <FileText className="h-6 w-6 mr-2 text-green-600" />
+            Paper Templates
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {templates.map((template, index) => (
+              <div
+                key={index}
+                className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+              >
+                <div className="flex items-center justify-between mb-3">
+                  <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">
+                    {template.category}
+                  </span>
+                  <span className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-medium">
+                    {template.format}
+                  </span>
+                </div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">{template.title}</h3>
+                <p className="text-slate-600 mb-4">{template.description}</p>
+                <button className="inline-flex items-center text-green-600 hover:text-green-700 font-medium">
+                  <Download className="h-4 w-4 mr-1" />
+                  Download Template
+                </button>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Video Tutorials Section */}
+        <section className="mb-16">
+          <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+            <Video className="h-6 w-6 mr-2 text-purple-600" />
+            Video Tutorials
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {videos.map((video, index) => (
+              <div
+                key={index}
+                className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 overflow-hidden hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+              >
+                <div className="bg-gradient-to-r from-purple-500 to-purple-600 h-32 flex items-center justify-center">
+                  <Video className="h-12 w-12 text-white" />
+                </div>
+                <div className="p-6">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-xs font-medium">
+                      {video.category}
+                    </span>
+                    <span className="text-sm text-slate-500">{video.duration}</span>
+                  </div>
+                  <h3 className="text-lg font-semibold text-slate-800 mb-2">{video.title}</h3>
+                  <p className="text-slate-600 mb-4">{video.description}</p>
+                  <button className="inline-flex items-center text-purple-600 hover:text-purple-700 font-medium">
+                    Watch Video
+                    <ExternalLink className="h-4 w-4 ml-1" />
+                  </button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ Section */}
+        <section>
+          <h2 className="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
+          <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-8">
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">
+                  How do I choose the right journal for my research?
+                </h3>
+                <p className="text-slate-600">
+                  Consider your research field, the journal's scope, impact factor, and target audience. Start with
+                  Q2-Q3 journals if you're new to publishing, and aim for Q1 journals as you gain experience.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">
+                  What's the difference between preprints and peer-reviewed papers?
+                </h3>
+                <p className="text-slate-600">
+                  Preprints are early versions of research papers shared before peer review, while peer-reviewed papers
+                  have undergone rigorous evaluation by experts in the field. Preprints allow for rapid dissemination
+                  but should be cited carefully.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">How accurate is the plagiarism detection?</h3>
+                <p className="text-slate-600">
+                  Our plagiarism detection system uses advanced algorithms and compares against millions of academic
+                  sources, achieving over 95% accuracy in identifying potential plagiarism.
+                </p>
+              </div>
+              <div>
+                <h3 className="text-lg font-semibold text-slate-800 mb-2">What file formats are supported?</h3>
+                <p className="text-slate-600">
+                  We support PDF, DOC, and DOCX formats for research papers. You can also upload ZIP files containing
+                  supplementary materials like images and data tables.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  )
+}
