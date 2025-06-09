@@ -13,8 +13,11 @@ export async function POST(request: NextRequest) {
 
     console.log("Calling Gradio API from server...")
 
-    // Import Gradio client on server side
-    const { Client } = await import("@gradio/client")
+    // Use dynamic import to ensure this only runs on server
+    const { Client } = await import("@gradio/client").catch(() => {
+      throw new Error("Gradio client not available")
+    })
+
     const client = await Client.connect("JARVIS-JI/RECHK")
 
     // Prepare ZIP file

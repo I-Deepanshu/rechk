@@ -61,17 +61,17 @@ export default function Analysis({ params }: { params: { analysisId: string } })
     fetchAnalysisData()
   }, [analysisId])
 
-  const callGradioAPI = async (uploadData: any) => {
+  const callAnalysisAPI = async (uploadData: any) => {
     try {
-      console.log("Calling Gradio API via server route...")
+      console.log("Calling analysis API via server route...")
 
       // Get the file objects from window.__rechk_files
       let documentFile: File | null = null
       let zipFileToSend: File | null = null
 
-      if (typeof window !== "undefined" && window.__rechk_files) {
-        documentFile = window.__rechk_files.mainFile
-        zipFileToSend = window.__rechk_files.zipFile
+      if (typeof window !== "undefined" && (window as any).__rechk_files) {
+        documentFile = (window as any).__rechk_files.mainFile
+        zipFileToSend = (window as any).__rechk_files.zipFile
       }
 
       // If we couldn't get the files from window object, throw error
@@ -108,8 +108,8 @@ export default function Analysis({ params }: { params: { analysisId: string } })
       }
 
       // Clean up the temporary file storage
-      if (typeof window !== "undefined" && window.__rechk_files) {
-        delete window.__rechk_files
+      if (typeof window !== "undefined" && (window as any).__rechk_files) {
+        delete (window as any).__rechk_files
       }
 
       return { data: result.data }
@@ -173,7 +173,7 @@ export default function Analysis({ params }: { params: { analysisId: string } })
 
       try {
         // Call the API via our server route
-        const result = await callGradioAPI(uploadData)
+        const result = await callAnalysisAPI(uploadData)
 
         // Store the analysis result
         const analysisData = {
