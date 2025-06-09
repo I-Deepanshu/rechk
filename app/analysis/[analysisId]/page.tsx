@@ -63,10 +63,7 @@ export default function Analysis({ params }: { params: { analysisId: string } })
 
   const callGradioAPI = async (uploadData: any) => {
     try {
-      console.log("Calling real Gradio API...")
-
-      const { Client } = await import("@gradio/client")
-      const client = await Client.connect("JARVIS-JI/RECHK")
+      console.log("Calling Gradio API via server route...")
 
       // Get the file objects from window.__rechk_files
       let documentFile: File | null = null
@@ -82,40 +79,32 @@ export default function Analysis({ params }: { params: { analysisId: string } })
         throw new Error("Document file not found. Please try uploading again.")
       }
 
-      if (!zipFileToSend && uploadData.hasZipFile) {
-        console.warn("ZIP file not found in memory, creating empty ZIP file")
-        // Create a proper empty ZIP file
-        const emptyZipContent = new Uint8Array([
-          0x50, 0x4b, 0x05, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-          0x00, 0x00, 0x00, 0x00,
-        ])
-        zipFileToSend = new File([emptyZipContent], uploadData.zipFileName || "empty.zip", { type: "application/zip" })
-      } else if (!zipFileToSend) {
-        // Create a proper empty ZIP file when no ZIP is provided
-        const emptyZipContent = new Uint8Array([
-          0x50, 0x4b, 0x05, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00,
-          0x00, 0x00, 0x00, 0x00,
-        ])
-        zipFileToSend = new File([emptyZipContent], "empty.zip", { type: "application/zip" })
+      // Prepare form data for API call
+      const formData = new FormData()
+      formData.append("documentFile", documentFile)
+      formData.append("targetTier", uploadData.targetTier)
+
+      if (zipFileToSend) {
+        formData.append("zipFile", zipFileToSend)
       }
 
-      console.log("Making API call with files:", {
-        document: { name: documentFile.name, size: documentFile.size, type: documentFile.type },
-        zip: { name: zipFileToSend.name, size: zipFileToSend.size, type: zipFileToSend.type },
-        targetTier: uploadData.targetTier,
+      // Call our API route instead of Gradio directly
+      const response = await fetch("/api/analyze", {
+        method: "POST",
+        body: formData,
       })
 
-      // Make the API call with real files
-      const result = await client.predict("/predict", {
-        file_input: documentFile,
-        zip_file: zipFileToSend,
-        target_tier: uploadData.targetTier,
-      })
+      if (!response.ok) {
+        const errorData = await response.json()
+        throw new Error(errorData.error || "API call failed")
+      }
+
+      const result = await response.json()
 
       console.log("API Response received:", result)
 
-      if (result.error) {
-        throw new Error(result.error)
+      if (!result.success) {
+        throw new Error(result.error || "Analysis failed")
       }
 
       // Clean up the temporary file storage
@@ -123,9 +112,9 @@ export default function Analysis({ params }: { params: { analysisId: string } })
         delete window.__rechk_files
       }
 
-      return result
+      return { data: result.data }
     } catch (apiError) {
-      console.error("Gradio API Error:", apiError)
+      console.error("API Error:", apiError)
       throw apiError
     }
   }
@@ -183,7 +172,7 @@ export default function Analysis({ params }: { params: { analysisId: string } })
       console.log("Processing upload data:", uploadData)
 
       try {
-        // Call the real Gradio API
+        // Call the API via our server route
         const result = await callGradioAPI(uploadData)
 
         // Store the analysis result
