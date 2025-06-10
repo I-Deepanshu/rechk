@@ -308,27 +308,27 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[
               {
-                name: "Dr. Jane Doe",
+                name: "Dr. HAREKESH SEHRAWAT",
                 role: "Professor of Computer Science",
-                initials: "JD",
+                initials: "HS",
                 testimonial:
                   "RECHK's credit system is perfect for my research needs. I only pay for what I use, and the analysis quality is exceptional.",
                 gradient: "from-blue-500 to-blue-600",
                 starColor: "text-blue-500",
               },
               {
-                name: "Dr. Michael Smith",
+                name: "Dr. Jyotsana",
                 role: "Research Scientist",
-                initials: "MS",
+                initials: "DJ",
                 testimonial:
                   "The AI content detection feature saved my career. The credit-based pricing makes it affordable for regular use.",
                 gradient: "from-indigo-500 to-indigo-600",
                 starColor: "text-indigo-500",
               },
               {
-                name: "Dr. Lisa Park",
+                name: "Dr. Reena",
                 role: "PhD Candidate",
-                initials: "LP",
+                initials: "DR",
                 testimonial:
                   "As a student, the flexible pricing is amazing. I can buy credits when I need them without monthly commitments.",
                 gradient: "from-cyan-500 to-cyan-600",
