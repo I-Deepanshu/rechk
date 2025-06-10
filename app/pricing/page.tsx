@@ -329,7 +329,7 @@ export default function PricingPage() {
             <div>
               <h3 className="text-lg font-semibold text-slate-800 mb-2">Is there a refund policy?</h3>
               <p className="text-slate-600 text-sm">
-                We offer a 7-day money-back guarantee for unused credits. If our analysis fails due to technical issues,
+                If our analysis fails due to technical issues,
                 credits are automatically refunded.
               </p>
             </div>
