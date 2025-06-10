@@ -679,27 +679,20 @@ Image DPI Info:
             <div className="h-64">
               <DonutChart
                 data={{
-                  labels: ["Text", "Figures", "Tables", "References"],
+                  labels: ["Text", "Figures", "Tables"],
                   datasets: [
                     {
                       data: [
                         parsedAnalysis.cleanedWordCount,
                         parsedAnalysis.figureCount * 100,
                         parsedAnalysis.tableCount * 50,
-                        500,
                       ],
                       backgroundColor: [
                         "rgba(59, 130, 246, 0.6)",
                         "rgba(16, 185, 129, 0.6)",
                         "rgba(245, 158, 11, 0.6)",
-                        "rgba(239, 68, 68, 0.6)",
                       ],
-                      borderColor: [
-                        "rgba(59, 130, 246, 1)",
-                        "rgba(16, 185, 129, 1)",
-                        "rgba(245, 158, 11, 1)",
-                        "rgba(239, 68, 68, 1)",
-                      ],
+                      borderColor: ["rgba(59, 130, 246, 1)", "rgba(16, 185, 129, 1)", "rgba(245, 158, 11, 1)"],
                       borderWidth: 1,
                     },
                   ],
