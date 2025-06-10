@@ -1,15 +1,16 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
 import "./globals.css"
 import ClientWrapper from "@/components/client-wrapper"
+import { Suspense } from "react"
 
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "RECHK - Research Paper Analysis Tool",
   description: "Analyze, visualize, and improve your academic papers with our advanced tools",
-    generator: 'v0.dev'
 }
 
 export default function RootLayout({
@@ -20,7 +21,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <ClientWrapper>{children}</ClientWrapper>
+        <Suspense>
+          <ClientWrapper>{children}</ClientWrapper>
+        </Suspense>
+        <Analytics />
       </body>
     </html>
   )
