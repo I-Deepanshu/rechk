@@ -214,8 +214,9 @@ export default function UploadPage() {
             }),
           )
         }
-        // Store files in window object for API access
-        ;(window as any).__rechk_files = {
+
+        // @ts-ignore
+        window.__rechk_files = {
           mainFile: file,
           zipFile: zipFile,
         }

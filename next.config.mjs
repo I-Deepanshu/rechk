@@ -1,8 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   webpack: (config, { isServer }) => {
+    // Exclude problematic Node.js modules from client-side bundle
     if (!isServer) {
-      // Exclude Node.js modules from client-side bundle
       config.resolve.fallback = {
         ...config.resolve.fallback,
         fs: false,
@@ -20,7 +20,16 @@ const nextConfig = {
         path: false,
       }
     }
+
+    // Mark @gradio/client as external for server components
+    if (isServer) {
+      config.externals = [...(config.externals || []), '@gradio/client']
+    }
+
     return config
+  },
+  experimental: {
+    esmExternals: 'loose',
   },
   eslint: {
     ignoreDuringBuilds: true,
@@ -31,9 +40,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  experimental: {
-    serverComponentsExternalPackages: ['@gradio/client']
-  }
 }
 
 export default nextConfig
