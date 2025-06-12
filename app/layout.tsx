@@ -1,7 +1,8 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import { Inter } from 'next/font/google'
 import "./globals.css"
+import { ThemeProvider } from "@/components/theme-provider"
 import ClientWrapper from "@/components/client-wrapper"
 import { Footer } from "@/components/footer"
 
@@ -21,8 +22,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <ClientWrapper>{children}</ClientWrapper>
-        <Footer />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <ClientWrapper>{children}</ClientWrapper>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   )

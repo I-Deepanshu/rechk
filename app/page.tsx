@@ -15,19 +15,19 @@ export default function LandingPage() {
 
   if (!mounted) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-slate-600">Loading RECHK...</p>
+          <p className="text-slate-600 dark:text-slate-300">Loading RECHK...</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white py-20 px-4 md:px-8 min-h-screen flex items-center overflow-hidden">
+      <section className="relative bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950 text-white py-20 px-4 md:px-8 min-h-screen flex items-center overflow-hidden">
         <FloatingElements3D />
         <div className="max-w-6xl mx-auto w-full relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
@@ -35,7 +35,7 @@ export default function LandingPage() {
               <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
                 Analyze and Improve Your Research Papers with AI
               </h1>
-              <p className="text-lg mb-8 text-slate-300 leading-relaxed">
+              <p className="text-lg mb-8 text-slate-300 dark:text-slate-400 leading-relaxed">
                 RECHK uses advanced AI to analyze your academic papers, detect plagiarism, identify AI-generated
                 content, and provide actionable recommendations to improve your chances of publication.
               </p>
@@ -65,12 +65,12 @@ export default function LandingPage() {
               </div>
 
               {/* Credit Info */}
-              <div className="mt-8 p-4 bg-white/10 backdrop-blur-sm rounded-lg border border-white/20">
+              <div className="mt-8 p-4 bg-white/10 dark:bg-white/5 backdrop-blur-sm rounded-lg border border-white/20 dark:border-white/10">
                 <div className="flex items-center gap-2 mb-2">
                   <Coins className="h-5 w-5 text-yellow-400" />
                   <span className="text-sm font-medium text-white">Credit-Based Pricing</span>
                 </div>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-slate-300 dark:text-slate-400">
                   Pay only for what you use. 1 credit = basic analysis, 1.5 credits = analysis with DPI files. New users
                   get 2 free trial credits!
                 </p>
@@ -84,12 +84,14 @@ export default function LandingPage() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 px-4 md:px-8 bg-white relative overflow-hidden">
+      <section className="py-20 px-4 md:px-8 bg-white dark:bg-slate-900 relative overflow-hidden">
         <FloatingElements3D />
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Comprehensive Analysis Tools</h2>
-            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+              Comprehensive Analysis Tools
+            </h2>
+            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
               Our platform provides a suite of tools designed to help researchers and academics improve their papers and
               maintain academic integrity.
             </p>
@@ -142,15 +144,15 @@ export default function LandingPage() {
             ].map((feature, index) => (
               <div
                 key={index}
-                className="bg-white/80 backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-white/20 hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+                className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
               >
                 <div
                   className={`bg-gradient-to-r ${feature.gradient} rounded-full w-14 h-14 flex items-center justify-center mb-6`}
                 >
                   <feature.icon className="text-white w-7 h-7" />
                 </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-3">{feature.title}</h3>
-                <p className="text-slate-600">{feature.description}</p>
+                <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">{feature.title}</h3>
+                <p className="text-slate-600 dark:text-slate-300">{feature.description}</p>
               </div>
             ))}
           </div>
@@ -158,12 +160,14 @@ export default function LandingPage() {
       </section>
 
       {/* Pricing Preview Section */}
-      <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-100 to-blue-100 relative overflow-hidden">
+      <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-100 to-blue-100 dark:from-slate-800 dark:to-blue-900 relative overflow-hidden">
         <FloatingElements3D />
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">Simple, Transparent Pricing</h2>
-            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+              Simple, Transparent Pricing
+            </h2>
+            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
               Choose the plan that fits your research needs. All plans include the same powerful analysis features.
             </p>
           </div>
@@ -195,7 +199,7 @@ export default function LandingPage() {
             ].map((plan, index) => (
               <div
                 key={index}
-                className={`relative bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-8 transform hover:scale-105 transition-all duration-300 ${
+                className={`relative bg-white/90 dark:bg-slate-800/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 p-8 transform hover:scale-105 transition-all duration-300 ${
                   plan.popular ? "ring-2 ring-blue-500 ring-opacity-50" : ""
                 }`}
               >
@@ -212,16 +216,16 @@ export default function LandingPage() {
                   >
                     <Coins className="text-white w-8 h-8" />
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 mb-2">{plan.name}</h3>
-                  <p className="text-slate-600 text-sm mb-4">Ideal for {plan.ideal}</p>
-                  <div className="text-3xl font-bold text-slate-800 mb-1">₹{plan.price}</div>
-                  <div className="text-sm text-slate-500 mb-6">{plan.credits} credits</div>
+                  <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">{plan.name}</h3>
+                  <p className="text-slate-600 dark:text-slate-300 text-sm mb-4">Ideal for {plan.ideal}</p>
+                  <div className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-1">₹{plan.price}</div>
+                  <div className="text-sm text-slate-500 dark:text-slate-400 mb-6">{plan.credits} credits</div>
                   <Link
                     href="/pricing"
                     className={`w-full py-3 px-6 rounded-lg font-medium transition-all duration-300 transform hover:scale-105 inline-block text-center ${
                       plan.popular
                         ? "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg"
-                        : "bg-slate-100 hover:bg-slate-200 text-slate-800"
+                        : "bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-800 dark:text-slate-100"
                     }`}
                   >
                     Choose Plan
@@ -232,7 +236,10 @@ export default function LandingPage() {
           </div>
 
           <div className="text-center">
-            <Link href="/pricing" className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+            <Link
+              href="/pricing"
+              className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium"
+            >
               View all pricing options
               <svg className="ml-1 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -243,12 +250,12 @@ export default function LandingPage() {
       </section>
 
       {/* How It Works Section */}
-      <section className="py-20 px-4 md:px-8 bg-white relative overflow-hidden">
+      <section className="py-20 px-4 md:px-8 bg-white dark:bg-slate-900 relative overflow-hidden">
         <FloatingElements3D />
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">How RECHK Works</h2>
-            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-4">How RECHK Works</h2>
+            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
               Our simple three-step process helps you improve your research papers quickly and effectively.
             </p>
           </div>
@@ -279,15 +286,15 @@ export default function LandingPage() {
             ].map((step, index) => (
               <div
                 key={index}
-                className="bg-white/80 backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-white/20 text-center transform hover:scale-105 transition-all duration-300"
+                className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 text-center transform hover:scale-105 transition-all duration-300"
               >
                 <div
                   className={`bg-gradient-to-r ${step.gradient} rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-6`}
                 >
                   <span className="text-white text-2xl font-bold">{step.step}</span>
                 </div>
-                <h3 className="text-xl font-bold text-slate-800 mb-3">{step.title}</h3>
-                <p className="text-slate-600">{step.description}</p>
+                <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-3">{step.title}</h3>
+                <p className="text-slate-600 dark:text-slate-300">{step.description}</p>
               </div>
             ))}
           </div>
@@ -295,12 +302,14 @@ export default function LandingPage() {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-100 to-blue-100 relative overflow-hidden">
+      <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-100 to-blue-100 dark:from-slate-800 dark:to-blue-900 relative overflow-hidden">
         <FloatingElements3D />
         <div className="max-w-6xl mx-auto relative z-10">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 mb-4">What Researchers Say</h2>
-            <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+              What Researchers Say
+            </h2>
+            <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
               Join thousands of researchers who have improved their papers with RECHK.
             </p>
           </div>
@@ -337,7 +346,7 @@ export default function LandingPage() {
             ].map((testimonial, index) => (
               <div
                 key={index}
-                className="bg-white/80 backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-white/20 transform hover:scale-105 transition-all duration-300"
+                className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg p-8 rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 transform hover:scale-105 transition-all duration-300"
               >
                 <div className="flex items-center mb-4">
                   <div
@@ -346,11 +355,11 @@ export default function LandingPage() {
                     <span className="text-white font-bold">{testimonial.initials}</span>
                   </div>
                   <div>
-                    <h4 className="font-bold text-slate-800">{testimonial.name}</h4>
-                    <p className="text-sm text-slate-600">{testimonial.role}</p>
+                    <h4 className="font-bold text-slate-800 dark:text-slate-100">{testimonial.name}</h4>
+                    <p className="text-sm text-slate-600 dark:text-slate-300">{testimonial.role}</p>
                   </div>
                 </div>
-                <p className="text-slate-600 mb-4">{testimonial.testimonial}</p>
+                <p className="text-slate-600 dark:text-slate-300 mb-4">{testimonial.testimonial}</p>
                 <div className="flex">
                   {[...Array(5)].map((_, i) => (
                     <CheckCircle key={i} className={`${testimonial.starColor} w-5 h-5 mr-1`} />
@@ -363,11 +372,11 @@ export default function LandingPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 text-white relative overflow-hidden">
+      <section className="py-20 px-4 md:px-8 bg-gradient-to-br from-slate-900 via-blue-900 to-indigo-900 dark:from-slate-950 dark:via-blue-950 dark:to-indigo-950 text-white relative overflow-hidden">
         <FloatingElements3D />
         <div className="max-w-4xl mx-auto text-center relative z-10">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Improve Your Research Papers?</h2>
-          <p className="text-lg mb-8 text-slate-300 max-w-2xl mx-auto">
+          <p className="text-lg mb-8 text-slate-300 dark:text-slate-400 max-w-2xl mx-auto">
             Join thousands of researchers who use RECHK to analyze, improve, and increase the chances of their papers
             being published. Start with 2 free trial credits!
           </p>

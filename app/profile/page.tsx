@@ -57,24 +57,24 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 py-8 px-4">
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-slate-800 mb-2">Profile Settings</h1>
-          <p className="text-slate-600">Manage your account information and preferences</p>
+          <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-2">Profile Settings</h1>
+          <p className="text-slate-600 dark:text-slate-300">Manage your account information and preferences</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Profile Information */}
           <div className="lg:col-span-2 space-y-6">
             {/* Basic Information Card */}
-            <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+            <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-semibold text-slate-800">Basic Information</h2>
+                <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-100">Basic Information</h2>
                 <button
                   onClick={() => setIsEditing(!isEditing)}
-                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
+                  className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900 rounded-lg transition-colors"
                 >
                   <Edit3 className="h-4 w-4" />
                   {isEditing ? "Cancel" : "Edit"}
@@ -107,54 +107,64 @@ export default function ProfilePage() {
                     )}
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-800">{user.displayName || "User"}</h3>
-                    <p className="text-slate-600">{user.email}</p>
+                    <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
+                      {user.displayName || "User"}
+                    </h3>
+                    <p className="text-slate-600 dark:text-slate-300">{user.email}</p>
                   </div>
                 </div>
 
                 {/* Form Fields */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Display Name</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                      Display Name
+                    </label>
                     {isEditing ? (
                       <input
                         type="text"
                         value={profileData.displayName}
                         onChange={(e) => setProfileData({ ...profileData, displayName: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
                       />
                     ) : (
-                      <p className="text-slate-800 py-2">{profileData.displayName || "Not set"}</p>
+                      <p className="text-slate-800 dark:text-slate-100 py-2">{profileData.displayName || "Not set"}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Email Address</label>
-                    <p className="text-slate-800 py-2">{profileData.email}</p>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                      Email Address
+                    </label>
+                    <p className="text-slate-800 dark:text-slate-100 py-2">{profileData.email}</p>
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Institution</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                      Institution
+                    </label>
                     {isEditing ? (
                       <input
                         type="text"
                         value={profileData.institution}
                         onChange={(e) => setProfileData({ ...profileData, institution: e.target.value })}
                         placeholder="Your university or organization"
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
                       />
                     ) : (
-                      <p className="text-slate-800 py-2">{profileData.institution || "Not set"}</p>
+                      <p className="text-slate-800 dark:text-slate-100 py-2">{profileData.institution || "Not set"}</p>
                     )}
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-slate-700 mb-2">Research Field</label>
+                    <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">
+                      Research Field
+                    </label>
                     {isEditing ? (
                       <select
                         value={profileData.researchField}
                         onChange={(e) => setProfileData({ ...profileData, researchField: e.target.value })}
-                        className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                        className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
                       >
                         <option value="">Select field</option>
                         <option value="Computer Science">Computer Science</option>
@@ -169,23 +179,25 @@ export default function ProfilePage() {
                         <option value="Other">Other</option>
                       </select>
                     ) : (
-                      <p className="text-slate-800 py-2">{profileData.researchField || "Not set"}</p>
+                      <p className="text-slate-800 dark:text-slate-100 py-2">
+                        {profileData.researchField || "Not set"}
+                      </p>
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-slate-700 mb-2">Bio</label>
+                  <label className="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Bio</label>
                   {isEditing ? (
                     <textarea
                       value={profileData.bio}
                       onChange={(e) => setProfileData({ ...profileData, bio: e.target.value })}
                       placeholder="Tell us about your research interests..."
                       rows={4}
-                      className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full px-3 py-2 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-700 text-slate-900 dark:text-slate-100"
                     />
                   ) : (
-                    <p className="text-slate-800 py-2">{profileData.bio || "No bio added yet"}</p>
+                    <p className="text-slate-800 dark:text-slate-100 py-2">{profileData.bio || "No bio added yet"}</p>
                   )}
                 </div>
 
@@ -204,23 +216,23 @@ export default function ProfilePage() {
             </div>
 
             {/* Account Statistics */}
-            <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-              <h2 className="text-xl font-semibold text-slate-800 mb-6">Account Statistics</h2>
+            <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+              <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-6">Account Statistics</h2>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="text-center p-4 bg-blue-50 rounded-lg">
-                  <FileText className="h-8 w-8 text-blue-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-blue-600">{totalAnalyses}</div>
-                  <div className="text-sm text-slate-600">Total Analyses</div>
+                <div className="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                  <FileText className="h-8 w-8 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-blue-600 dark:text-blue-400">{totalAnalyses}</div>
+                  <div className="text-sm text-slate-600 dark:text-slate-400">Total Analyses</div>
                 </div>
-                <div className="text-center p-4 bg-green-50 rounded-lg">
-                  <BarChart3 className="h-8 w-8 text-green-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-green-600">{successfulAnalyses}</div>
-                  <div className="text-sm text-slate-600">Successful</div>
+                <div className="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                  <BarChart3 className="h-8 w-8 text-green-600 dark:text-green-400 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-green-600 dark:text-green-400">{successfulAnalyses}</div>
+                  <div className="text-sm text-slate-600 dark:text-slate-400">Successful</div>
                 </div>
-                <div className="text-center p-4 bg-purple-50 rounded-lg">
-                  <CreditCard className="h-8 w-8 text-purple-600 mx-auto mb-2" />
-                  <div className="text-2xl font-bold text-purple-600">₹{totalSpent}</div>
-                  <div className="text-sm text-slate-600">Total Spent</div>
+                <div className="text-center p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                  <CreditCard className="h-8 w-8 text-purple-600 dark:text-purple-400 mx-auto mb-2" />
+                  <div className="text-2xl font-bold text-purple-600 dark:text-purple-400">₹{totalSpent}</div>
+                  <div className="text-sm text-slate-600 dark:text-slate-400">Total Spent</div>
                 </div>
               </div>
             </div>
@@ -229,11 +241,11 @@ export default function ProfilePage() {
           {/* Sidebar */}
           <div className="space-y-6">
             {/* Credits Card */}
-            <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-              <h3 className="text-lg font-semibold text-slate-800 mb-4">Credits Balance</h3>
+            <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+              <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Credits Balance</h3>
               <div className="text-center">
-                <div className="text-3xl font-bold text-blue-600 mb-2">{credits}</div>
-                <div className="text-sm text-slate-600 mb-4">Available Credits</div>
+                <div className="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-2">{credits}</div>
+                <div className="text-sm text-slate-600 dark:text-slate-400 mb-4">Available Credits</div>
                 <button
                   onClick={() => router.push("/pricing")}
                   className="w-full bg-gradient-to-r from-blue-600 to-blue-700 text-white py-2 px-4 rounded-lg hover:from-blue-700 hover:to-blue-800 transition-all duration-300"
@@ -244,48 +256,48 @@ export default function ProfilePage() {
             </div>
 
             {/* Quick Actions */}
-            <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-              <h3 className="text-lg font-semibold text-slate-800 mb-4">Quick Actions</h3>
+            <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+              <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Quick Actions</h3>
               <div className="space-y-3">
                 <button
                   onClick={() => router.push("/upload")}
-                  className="w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg transition-colors"
+                  className="w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors"
                 >
-                  <FileText className="h-5 w-5 text-blue-600" />
-                  <span className="text-slate-700">Upload New Paper</span>
+                  <FileText className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                  <span className="text-slate-700 dark:text-slate-300">Upload New Paper</span>
                 </button>
                 <button
                   onClick={() => router.push("/dashboard")}
-                  className="w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg transition-colors"
+                  className="w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors"
                 >
-                  <BarChart3 className="h-5 w-5 text-green-600" />
-                  <span className="text-slate-700">View Dashboard</span>
+                  <BarChart3 className="h-5 w-5 text-green-600 dark:text-green-400" />
+                  <span className="text-slate-700 dark:text-slate-300">View Dashboard</span>
                 </button>
                 <button
                   onClick={() => router.push("/resources")}
-                  className="w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 rounded-lg transition-colors"
+                  className="w-full flex items-center gap-3 p-3 text-left hover:bg-slate-50 dark:hover:bg-slate-700 rounded-lg transition-colors"
                 >
-                  <Settings className="h-5 w-5 text-purple-600" />
-                  <span className="text-slate-700">Resources</span>
+                  <Settings className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                  <span className="text-slate-700 dark:text-slate-300">Resources</span>
                 </button>
               </div>
             </div>
 
             {/* Account Info */}
-            <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-              <h3 className="text-lg font-semibold text-slate-800 mb-4">Account Info</h3>
+            <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+              <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Account Info</h3>
               <div className="space-y-3 text-sm">
                 <div className="flex items-center gap-2">
-                  <User className="h-4 w-4 text-slate-500" />
-                  <span className="text-slate-600">Member since</span>
+                  <User className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                  <span className="text-slate-600 dark:text-slate-300">Member since</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Calendar className="h-4 w-4 text-slate-500" />
-                  <span className="text-slate-600">{new Date().toLocaleDateString()}</span>
+                  <Calendar className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                  <span className="text-slate-600 dark:text-slate-300">{new Date().toLocaleDateString()}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-slate-500" />
-                  <span className="text-slate-600">Email verified</span>
+                  <Mail className="h-4 w-4 text-slate-500 dark:text-slate-400" />
+                  <span className="text-slate-600 dark:text-slate-300">Email verified</span>
                 </div>
               </div>
             </div>

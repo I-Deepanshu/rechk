@@ -95,38 +95,38 @@ export default function TutorialsPage() {
   const featuredTutorial = tutorials[0]
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 py-16 bg-white dark:bg-slate-900 min-h-screen">
       <div className="text-center mb-16">
         <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           Tutorials & Guides
         </h1>
-        <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+        <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
           Master RECHK's research paper analysis tools with our comprehensive video tutorials and step-by-step guides
         </p>
       </div>
 
       {/* Stats Section */}
       <div className="grid md:grid-cols-3 gap-6 mb-16">
-        <div className="bg-gradient-to-r from-blue-50 to-blue-100 rounded-2xl p-6 text-center">
-          <BookOpen className="h-8 w-8 text-blue-600 mx-auto mb-3" />
-          <h3 className="text-2xl font-bold text-blue-900 mb-1">50+</h3>
-          <p className="text-blue-700">Video Tutorials</p>
+        <div className="bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-2xl p-6 text-center">
+          <BookOpen className="h-8 w-8 text-blue-600 dark:text-blue-400 mx-auto mb-3" />
+          <h3 className="text-2xl font-bold text-blue-900 dark:text-blue-100 mb-1">50+</h3>
+          <p className="text-blue-700 dark:text-blue-300">Video Tutorials</p>
         </div>
-        <div className="bg-gradient-to-r from-purple-50 to-purple-100 rounded-2xl p-6 text-center">
-          <Users className="h-8 w-8 text-purple-600 mx-auto mb-3" />
-          <h3 className="text-2xl font-bold text-purple-900 mb-1">10,000+</h3>
-          <p className="text-purple-700">Students Enrolled</p>
+        <div className="bg-gradient-to-r from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-2xl p-6 text-center">
+          <Users className="h-8 w-8 text-purple-600 dark:text-purple-400 mx-auto mb-3" />
+          <h3 className="text-2xl font-bold text-purple-900 dark:text-purple-100 mb-1">10,000+</h3>
+          <p className="text-purple-700 dark:text-purple-300">Students Enrolled</p>
         </div>
-        <div className="bg-gradient-to-r from-green-50 to-green-100 rounded-2xl p-6 text-center">
-          <Award className="h-8 w-8 text-green-600 mx-auto mb-3" />
-          <h3 className="text-2xl font-bold text-green-900 mb-1">4.8/5</h3>
-          <p className="text-green-700">Average Rating</p>
+        <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-2xl p-6 text-center">
+          <Award className="h-8 w-8 text-green-600 dark:text-green-400 mx-auto mb-3" />
+          <h3 className="text-2xl font-bold text-green-900 dark:text-green-100 mb-1">4.8/5</h3>
+          <p className="text-green-700 dark:text-green-300">Average Rating</p>
         </div>
       </div>
 
       {/* Featured Tutorial */}
       <div className="mb-20">
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl overflow-hidden shadow-xl border border-blue-100">
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl overflow-hidden shadow-xl border border-blue-100 dark:border-blue-800">
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="relative h-80 lg:h-full group">
               <Image
@@ -147,26 +147,30 @@ export default function TutorialsPage() {
             </div>
             <div className="p-8 lg:p-12 flex flex-col justify-center">
               <div className="flex items-center gap-4 mb-4">
-                <span className="text-blue-600 font-semibold text-sm bg-blue-100 px-3 py-1 rounded-full">
+                <span className="text-blue-600 dark:text-blue-400 font-semibold text-sm bg-blue-100 dark:bg-blue-900 px-3 py-1 rounded-full">
                   {featuredTutorial.category}
                 </span>
-                <div className="flex items-center text-sm text-slate-600">
+                <div className="flex items-center text-sm text-slate-600 dark:text-slate-300">
                   <Clock className="h-4 w-4 mr-1" />
                   {featuredTutorial.duration}
                 </div>
-                <div className="flex items-center text-sm text-slate-600">
+                <div className="flex items-center text-sm text-slate-600 dark:text-slate-300">
                   <Star className="h-4 w-4 mr-1 text-yellow-500" />
                   {featuredTutorial.rating}
                 </div>
               </div>
-              <h2 className="text-3xl lg:text-4xl font-bold mb-4 leading-tight">{featuredTutorial.title}</h2>
-              <p className="text-slate-600 mb-6 text-lg leading-relaxed">{featuredTutorial.description}</p>
+              <h2 className="text-3xl lg:text-4xl font-bold mb-4 leading-tight text-slate-800 dark:text-slate-100">
+                {featuredTutorial.title}
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 mb-6 text-lg leading-relaxed">
+                {featuredTutorial.description}
+              </p>
               <div className="flex items-center gap-6 mb-8">
-                <div className="flex items-center text-sm text-slate-600">
+                <div className="flex items-center text-sm text-slate-600 dark:text-slate-300">
                   <Users className="h-4 w-4 mr-2" />
                   {featuredTutorial.students.toLocaleString()} students
                 </div>
-                <div className="flex items-center text-sm text-slate-600">
+                <div className="flex items-center text-sm text-slate-600 dark:text-slate-300">
                   <Tag className="h-4 w-4 mr-2" />
                   {featuredTutorial.level}
                 </div>
@@ -185,22 +189,26 @@ export default function TutorialsPage() {
 
       {/* Learning Path */}
       <div className="mb-16">
-        <h2 className="text-3xl font-bold mb-8 text-center">Recommended Learning Path</h2>
+        <h2 className="text-3xl font-bold mb-8 text-center text-slate-800 dark:text-slate-100">
+          Recommended Learning Path
+        </h2>
         <div className="flex flex-col md:flex-row items-center justify-center gap-4">
           {["Beginner", "Intermediate", "Advanced"].map((level, index) => (
             <div key={level} className="flex items-center">
               <div
                 className={`px-6 py-3 rounded-full font-semibold ${
                   level === "Beginner"
-                    ? "bg-green-100 text-green-800"
+                    ? "bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-300"
                     : level === "Intermediate"
-                      ? "bg-yellow-100 text-yellow-800"
-                      : "bg-red-100 text-red-800"
+                      ? "bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-300"
+                      : "bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-300"
                 }`}
               >
                 {level}
               </div>
-              {index < 2 && <ChevronRight className="h-6 w-6 text-slate-400 mx-2 hidden md:block" />}
+              {index < 2 && (
+                <ChevronRight className="h-6 w-6 text-slate-400 dark:text-slate-500 mx-2 hidden md:block" />
+              )}
             </div>
           ))}
         </div>
@@ -210,10 +218,10 @@ export default function TutorialsPage() {
       {tutorialsByCategory.map((categoryGroup) => (
         <div key={categoryGroup.category} className="mb-16">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold">{categoryGroup.category}</h2>
+            <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100">{categoryGroup.category}</h2>
             <Link
               href={`/tutorials/category/${categoryGroup.category.toLowerCase().replace(/\s+/g, "-")}`}
-              className="text-blue-600 hover:text-blue-800 flex items-center font-semibold"
+              className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 flex items-center font-semibold"
             >
               View All <ChevronRight className="h-5 w-5 ml-1" />
             </Link>
@@ -224,7 +232,7 @@ export default function TutorialsPage() {
               <Link
                 key={tutorial.id}
                 href={`/tutorials/${tutorial.slug}`}
-                className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-100 group hover:-translate-y-2"
+                className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 group hover:-translate-y-2"
               >
                 <div className="relative h-48 overflow-hidden">
                   <Image
@@ -255,26 +263,28 @@ export default function TutorialsPage() {
                 <div className="p-6">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="flex items-center text-xs text-slate-600">
+                      <div className="flex items-center text-xs text-slate-600 dark:text-slate-300">
                         <Clock className="h-3 w-3 mr-1" />
                         {tutorial.duration}
                       </div>
-                      <div className="flex items-center text-xs text-slate-600">
+                      <div className="flex items-center text-xs text-slate-600 dark:text-slate-300">
                         <Star className="h-3 w-3 mr-1 text-yellow-500" />
                         {tutorial.rating}
                       </div>
                     </div>
                   </div>
-                  <h3 className="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors line-clamp-2">
+                  <h3 className="text-xl font-bold mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 text-slate-800 dark:text-slate-100">
                     {tutorial.title}
                   </h3>
-                  <p className="text-slate-600 text-sm mb-4 line-clamp-3 leading-relaxed">{tutorial.description}</p>
+                  <p className="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3 leading-relaxed">
+                    {tutorial.description}
+                  </p>
                   <div className="flex items-center justify-between">
-                    <div className="flex items-center text-xs text-slate-500">
+                    <div className="flex items-center text-xs text-slate-500 dark:text-slate-400">
                       <Users className="h-3 w-3 mr-1" />
                       {tutorial.students.toLocaleString()} students
                     </div>
-                    <span className="text-blue-600 font-semibold text-sm group-hover:translate-x-1 transition-transform">
+                    <span className="text-blue-600 dark:text-blue-400 font-semibold text-sm group-hover:translate-x-1 transition-transform">
                       Watch Now →
                     </span>
                   </div>
@@ -286,12 +296,12 @@ export default function TutorialsPage() {
       ))}
 
       {/* Help Section */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 rounded-3xl p-8 md:p-16 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 dark:from-slate-950 dark:via-blue-950 dark:to-slate-950 rounded-3xl p-8 md:p-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-blue-600/10 to-purple-600/10 opacity-50"></div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <BookOpen className="h-16 w-16 text-blue-400 mx-auto mb-6" />
           <h2 className="text-4xl font-bold text-white mb-4">Need Personalized Help?</h2>
-          <p className="text-blue-100 mb-8 text-lg">
+          <p className="text-blue-100 dark:text-blue-200 mb-8 text-lg">
             Can't find what you're looking for? Our expert team is here to help you succeed with your research.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

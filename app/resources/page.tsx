@@ -522,13 +522,13 @@ export default function Resources() {
   const getTierBadgeColor = (tier: string) => {
     switch (tier) {
       case "Q1":
-        return "bg-emerald-100 text-emerald-800"
+        return "bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-300"
       case "Q2":
-        return "bg-blue-100 text-blue-800"
+        return "bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300"
       case "Q3":
-        return "bg-amber-100 text-amber-800"
+        return "bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300"
       case "Q4":
-        return "bg-slate-100 text-slate-800"
+        return "bg-slate-100 dark:bg-slate-700/50 text-slate-800 dark:text-slate-300"
       default:
         return "bg-gray-100 text-gray-800"
     }
@@ -570,15 +570,15 @@ export default function Resources() {
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 relative overflow-hidden transition-colors duration-300">
       <FloatingElements3D />
 
       <div className="max-w-7xl mx-auto py-12 px-4 relative z-10">
         <div className="text-center mb-12">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-800 to-blue-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-800 to-blue-600 dark:from-slate-100 dark:to-blue-400 bg-clip-text text-transparent mb-4">
             Academic Resources & Journal Directory
           </h1>
-          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+          <p className="text-lg text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
             Comprehensive resources to understand your analysis results, improve your research papers, and find the
             right journals for publication
           </p>
@@ -586,8 +586,8 @@ export default function Resources() {
 
         {/* Journal Directory Section */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-slate-800 mb-8 flex items-center">
-            <Award className="h-8 w-8 mr-3 text-blue-600" />
+          <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-8 flex items-center">
+            <Award className="h-8 w-8 mr-3 text-blue-600 dark:text-blue-400" />
             Journal Directory by Quartile
           </h2>
 
@@ -601,8 +601,8 @@ export default function Resources() {
                     <span className="text-white font-bold text-lg">{tier}</span>
                   </div>
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-800">{tier} Journals</h3>
-                    <p className="text-slate-600">
+                    <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100">{tier} Journals</h3>
+                    <p className="text-slate-600 dark:text-slate-300">
                       {tier === "Q1" && "Top-tier journals with highest impact factors and prestige"}
                       {tier === "Q2" && "High-quality journals with strong reputation and good impact factors"}
                       {tier === "Q3" && "Reputable journals with moderate impact factors"}
@@ -613,17 +613,17 @@ export default function Resources() {
                 <div className="flex gap-2">
                   <button
                     onClick={() => scrollCarousel(`carousel-${tier}`, "left")}
-                    className="p-2 rounded-full bg-white shadow-md hover:bg-slate-100 transition-colors"
+                    className="bg-white dark:bg-slate-700 shadow-md hover:bg-slate-100 dark:hover:bg-slate-600 p-2 rounded-full transition-colors"
                     aria-label="Scroll left"
                   >
-                    <ChevronLeft className="h-6 w-6 text-slate-700" />
+                    <ChevronLeft className="h-6 w-6 text-slate-700 dark:text-slate-200" />
                   </button>
                   <button
                     onClick={() => scrollCarousel(`carousel-${tier}`, "right")}
-                    className="p-2 rounded-full bg-white shadow-md hover:bg-slate-100 transition-colors"
+                    className="bg-white dark:bg-slate-700 shadow-md hover:bg-slate-100 dark:hover:bg-slate-600 p-2 rounded-full transition-colors"
                     aria-label="Scroll right"
                   >
-                    <ChevronRight className="h-6 w-6 text-slate-700" />
+                    <ChevronRight className="h-6 w-6 text-slate-700 dark:text-slate-200" />
                   </button>
                 </div>
               </div>
@@ -640,7 +640,7 @@ export default function Resources() {
                       href={journal.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="bg-white/90 backdrop-blur-lg rounded-xl shadow-lg border border-white/20 p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex-shrink-0 w-[300px] snap-start"
+                      className="bg-white/90 dark:bg-slate-800/90 backdrop-blur-lg rounded-xl shadow-lg border border-white/20 dark:border-slate-700/50 p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-105 dark:hover:bg-slate-700/50 flex-shrink-0 w-[300px] snap-start"
                     >
                       <div className="flex items-start justify-between mb-4">
                         <span className={`px-3 py-1 rounded-full text-xs font-medium ${getTierBadgeColor(tier)}`}>
@@ -648,17 +648,23 @@ export default function Resources() {
                         </span>
                         <div className="flex items-center gap-1">
                           <Star className="h-4 w-4 text-yellow-500 fill-current" />
-                          <span className="text-sm font-bold text-slate-700">{journal.impactFactor}</span>
+                          <span className="text-sm font-bold text-slate-700 dark:text-slate-200">
+                            {journal.impactFactor}
+                          </span>
                         </div>
                       </div>
 
-                      <h4 className="text-lg font-bold text-slate-800 mb-2">{journal.name}</h4>
-                      <p className="text-sm text-slate-600 mb-2">{journal.field}</p>
-                      <p className="text-xs text-slate-500 mb-4">Published by {journal.publisher}</p>
+                      <h4 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-2">{journal.name}</h4>
+                      <p className="text-sm text-slate-600 dark:text-slate-300 mb-2">{journal.field}</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mb-4">
+                        Published by {journal.publisher}
+                      </p>
 
                       <div className="flex items-center justify-between">
-                        <span className="text-xs text-slate-500">Impact Factor</span>
-                        <span className="text-sm font-bold text-blue-600">{journal.impactFactor}</span>
+                        <span className="text-xs text-slate-500 dark:text-slate-400">Impact Factor</span>
+                        <span className="text-sm font-bold text-blue-600 dark:text-blue-400">
+                          {journal.impactFactor}
+                        </span>
                       </div>
                     </a>
                   ))}
@@ -671,29 +677,29 @@ export default function Resources() {
         {/* Preprint Servers Section */}
         <section className="mb-16">
           <div className="flex items-center justify-between mb-8">
-            <h2 className="text-3xl font-bold text-slate-800 flex items-center">
-              <Database className="h-8 w-8 mr-3 text-green-600" />
+            <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 flex items-center">
+              <Database className="h-8 w-8 mr-3 text-green-600 dark:text-green-400" />
               Preprint Servers
             </h2>
             <div className="flex gap-2">
               <button
                 onClick={() => scrollCarousel("carousel-preprints", "left")}
-                className="p-2 rounded-full bg-white shadow-md hover:bg-slate-100 transition-colors"
+                className="bg-white dark:bg-slate-700 shadow-md hover:bg-slate-100 dark:hover:bg-slate-600 p-2 rounded-full transition-colors"
                 aria-label="Scroll left"
               >
-                <ChevronLeft className="h-6 w-6 text-slate-700" />
+                <ChevronLeft className="h-6 w-6 text-slate-700 dark:text-slate-200" />
               </button>
               <button
                 onClick={() => scrollCarousel("carousel-preprints", "right")}
-                className="p-2 rounded-full bg-white shadow-md hover:bg-slate-100 transition-colors"
+                className="bg-white dark:bg-slate-700 shadow-md hover:bg-slate-100 dark:hover:bg-slate-600 p-2 rounded-full transition-colors"
                 aria-label="Scroll right"
               >
-                <ChevronRight className="h-6 w-6 text-slate-700" />
+                <ChevronRight className="h-6 w-6 text-slate-700 dark:text-slate-200" />
               </button>
             </div>
           </div>
 
-          <p className="text-lg text-slate-600 mb-8 max-w-4xl">
+          <p className="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-4xl">
             Preprint servers allow researchers to share their work before peer review, enabling rapid dissemination of
             research findings and early feedback from the scientific community.
           </p>
@@ -710,21 +716,21 @@ export default function Resources() {
                   href={server.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="bg-white/90 backdrop-blur-lg rounded-xl shadow-lg border border-white/20 p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-105 flex-shrink-0 w-[350px] snap-start"
+                  className="bg-white/90 dark:bg-slate-800/90 backdrop-blur-lg rounded-xl shadow-lg border border-white/20 dark:border-slate-700/50 p-6 hover:shadow-xl transition-all duration-300 transform hover:scale-105 dark:hover:bg-slate-700/50 flex-shrink-0 w-[350px] snap-start"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-full w-12 h-12 flex items-center justify-center">
                       <Globe className="text-white w-6 h-6" />
                     </div>
-                    <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">
+                    <span className="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 px-3 py-1 rounded-full text-xs font-medium">
                       {server.field}
                     </span>
                   </div>
 
-                  <h4 className="text-xl font-bold text-slate-800 mb-2">{server.name}</h4>
-                  <p className="text-sm text-slate-600 mb-4">{server.description}</p>
+                  <h4 className="text-xl font-bold text-slate-800 dark:text-slate-100 mb-2">{server.name}</h4>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">{server.description}</p>
 
-                  <div className="space-y-2 text-xs text-slate-500 mb-4">
+                  <div className="space-y-2 text-xs text-slate-500 dark:text-slate-400 mb-4">
                     <div className="flex justify-between">
                       <span>Established:</span>
                       <span className="font-medium">{server.established}</span>
@@ -735,7 +741,9 @@ export default function Resources() {
                     </div>
                     <div className="flex justify-between">
                       <span>URL:</span>
-                      <span className="font-medium text-blue-600">{server.url.replace("https://", "")}</span>
+                      <span className="font-medium text-blue-600 dark:text-blue-400">
+                        {server.url.replace("https://", "")}
+                      </span>
                     </div>
                   </div>
 
@@ -751,8 +759,8 @@ export default function Resources() {
 
         {/* Understanding Metrics Section */}
         <section className="mb-16">
-          <h2 className="text-3xl font-bold text-slate-800 mb-8 flex items-center">
-            <Target className="h-8 w-8 mr-3 text-blue-600" />
+          <h2 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-8 flex items-center">
+            <Target className="h-8 w-8 mr-3 text-blue-600 dark:text-blue-400" />
             Understanding Your Analysis Metrics
           </h2>
           <div className="space-y-4">
@@ -763,7 +771,7 @@ export default function Resources() {
               return (
                 <div
                   key={metric.id}
-                  className="bg-white/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 overflow-hidden transition-all duration-300"
+                  className="bg-white/90 dark:bg-slate-800/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/50 overflow-hidden transition-all duration-300"
                 >
                   <div className="p-6 cursor-pointer" onClick={() => toggleMetric(metric.id)}>
                     <div className="flex items-center justify-between">
@@ -774,45 +782,54 @@ export default function Resources() {
                           <Icon className="text-white w-6 h-6" />
                         </div>
                         <div>
-                          <h3 className="text-xl font-bold text-slate-800">{metric.title}</h3>
-                          <p className="text-slate-600 text-sm">{metric.description}</p>
+                          <h3 className="text-xl font-bold text-slate-800 dark:text-slate-100">{metric.title}</h3>
+                          <p className="text-slate-600 dark:text-slate-300 text-sm">{metric.description}</p>
                         </div>
                       </div>
                       <button
-                        className="p-2 rounded-full hover:bg-slate-100 transition-colors"
+                        className="bg-white dark:bg-slate-700 shadow-md hover:bg-slate-100 dark:hover:bg-slate-600 p-2 rounded-full transition-colors"
                         aria-label={isExpanded ? "Collapse" : "Expand"}
                       >
                         {isExpanded ? (
-                          <ChevronUp className="h-5 w-5 text-slate-600" />
+                          <ChevronUp className="h-5 w-5 text-slate-600 dark:text-slate-200" />
                         ) : (
-                          <ChevronDown className="h-5 w-5 text-slate-600" />
+                          <ChevronDown className="h-5 w-5 text-slate-600 dark:text-slate-200" />
                         )}
                       </button>
                     </div>
                   </div>
 
                   {isExpanded && (
-                    <div className="px-6 pb-6 pt-2 border-t border-slate-100">
+                    <div className="px-6 pb-6 pt-2 border-t border-slate-100 dark:border-slate-700">
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
-                          <h4 className="text-lg font-semibold text-slate-800 mb-3">What It Is</h4>
-                          <p className="text-slate-600 text-sm leading-relaxed">{metric.whatItIs}</p>
+                          <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-3">What It Is</h4>
+                          <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            {metric.whatItIs}
+                          </p>
                         </div>
 
                         <div>
-                          <h4 className="text-lg font-semibold text-slate-800 mb-3">Why It Matters</h4>
-                          <p className="text-slate-600 text-sm leading-relaxed">{metric.whyItMatters}</p>
+                          <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-3">
+                            Why It Matters
+                          </h4>
+                          <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                            {metric.whyItMatters}
+                          </p>
                         </div>
                       </div>
 
                       <div className="mt-6">
-                        <h4 className="text-lg font-semibold text-slate-800 mb-3 flex items-center">
-                          <TrendingDown className="h-5 w-5 mr-2 text-green-600" />
+                        <h4 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-3 flex items-center">
+                          <TrendingDown className="h-5 w-5 mr-2 text-green-600 dark:text-green-400" />
                           How to Improve
                         </h4>
                         <ul className="space-y-2">
                           {metric.howToReduce.map((tip, tipIndex) => (
-                            <li key={tipIndex} className="flex items-start gap-2 text-sm text-slate-600">
+                            <li
+                              key={tipIndex}
+                              className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-300"
+                            >
                               <CheckCircle className="h-4 w-4 text-green-500 mt-0.5 flex-shrink-0" />
                               <span>{tip}</span>
                             </li>
@@ -820,9 +837,11 @@ export default function Resources() {
                         </ul>
                       </div>
 
-                      <div className="mt-4 p-4 bg-slate-50 rounded-lg">
-                        <h5 className="font-semibold text-slate-800 text-sm mb-1">Acceptable Range:</h5>
-                        <p className="text-slate-600 text-sm">{metric.acceptableRange}</p>
+                      <div className="mt-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-lg">
+                        <h5 className="font-semibold text-slate-800 dark:text-slate-100 text-sm mb-1">
+                          Acceptable Range:
+                        </h5>
+                        <p className="text-slate-600 dark:text-slate-300 text-sm">{metric.acceptableRange}</p>
                       </div>
                     </div>
                   )}
@@ -834,25 +853,25 @@ export default function Resources() {
 
         {/* Guides Section */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center">
-            <BookOpen className="h-6 w-6 mr-2 text-blue-600" />
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center">
+            <BookOpen className="h-6 w-6 mr-2 text-blue-600 dark:text-blue-400" />
             User Guides
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {guides.map((guide, index) => (
               <div
                 key={index}
-                className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+                className="bg-white/90 dark:bg-slate-800/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/50 p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 dark:hover:bg-slate-700/50"
               >
                 <div className="flex items-start justify-between mb-3">
-                  <span className="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-xs font-medium">
+                  <span className="bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-300 px-3 py-1 rounded-full text-xs font-medium">
                     {guide.category}
                   </span>
-                  <span className="text-sm text-slate-500">{guide.readTime}</span>
+                  <span className="text-sm text-slate-500 dark:text-slate-400">{guide.readTime}</span>
                 </div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-2">{guide.title}</h3>
-                <p className="text-slate-600 mb-4">{guide.description}</p>
-                <button className="inline-flex items-center text-blue-600 hover:text-blue-700 font-medium">
+                <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-2">{guide.title}</h3>
+                <p className="text-slate-600 dark:text-slate-300 mb-4">{guide.description}</p>
+                <button className="inline-flex items-center text-blue-600 dark:text-blue-400 hover:text-blue-700 font-medium">
                   Read Guide
                   <ArrowRight className="h-4 w-4 ml-1" />
                 </button>
@@ -863,31 +882,31 @@ export default function Resources() {
 
         {/* Templates Section */}
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center">
-            <FileText className="h-6 w-6 mr-2 text-green-600" />
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center">
+            <FileText className="h-6 w-6 mr-2 text-green-600 dark:text-green-400" />
             Paper Templates
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {templates.map((template, index) => (
               <div
                 key={index}
-                className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105"
+                className="bg-white/90 dark:bg-slate-800/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/50 p-6 hover:shadow-2xl transition-all duration-300 transform hover:scale-105 dark:hover:bg-slate-700/50"
               >
                 <div className="flex items-center justify-between mb-3">
-                  <span className="bg-green-100 text-green-800 px-3 py-1 rounded-full text-xs font-medium">
+                  <span className="bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-300 px-3 py-1 rounded-full text-xs font-medium">
                     {template.category}
                   </span>
-                  <span className="bg-slate-100 text-slate-700 px-2 py-1 rounded text-xs font-medium">
+                  <span className="bg-slate-100 dark:bg-slate-700/50 text-slate-800 dark:text-slate-300 px-2 py-1 rounded text-xs font-medium">
                     {template.format}
                   </span>
                 </div>
-                <h3 className="text-lg font-semibold text-slate-800 mb-2">{template.title}</h3>
-                <p className="text-slate-600 mb-4">{template.description}</p>
+                <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-2">{template.title}</h3>
+                <p className="text-slate-600 dark:text-slate-300 mb-4">{template.description}</p>
                 <a
                   href={template.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center text-green-600 hover:text-green-700 font-medium"
+                  className="inline-flex items-center text-green-600 dark:text-green-400 hover:text-green-700 font-medium"
                 >
                   <Download className="h-4 w-4 mr-1" />
                   Download Template
@@ -900,7 +919,7 @@ export default function Resources() {
         {/* Video Tutorials Section - Commented out as requested */}
         {/* 
         <section className="mb-16">
-          <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center">
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6 flex items-center">
             <Video className="h-6 w-6 mr-2 text-purple-600" />
             Video Tutorials
           </h2>
@@ -935,23 +954,28 @@ export default function Resources() {
 
         {/* FAQ Section */}
         <section>
-          <h2 className="text-2xl font-bold text-slate-800 mb-6">Frequently Asked Questions</h2>
-          <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-8">
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-6">Frequently Asked Questions</h2>
+          <div className="bg-white/90 dark:bg-slate-800/90 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/50 p-8">
             <div className="space-y-4">
               {faqs.map((faq) => (
-                <div key={faq.id} className="border-b border-slate-100 last:border-b-0 pb-4 last:pb-0">
+                <div
+                  key={faq.id}
+                  className="border-b border-slate-100 dark:border-slate-700 last:border-b-0 pb-4 last:pb-0"
+                >
                   <button
                     className="w-full flex items-center justify-between py-2 text-left"
                     onClick={() => toggleFaq(faq.id)}
                   >
-                    <h3 className="text-lg font-semibold text-slate-800">{faq.question}</h3>
+                    <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">{faq.question}</h3>
                     {expandedFaq === faq.id ? (
-                      <ChevronUp className="h-5 w-5 text-slate-600 flex-shrink-0" />
+                      <ChevronUp className="h-5 w-5 text-slate-600 dark:text-slate-200 flex-shrink-0" />
                     ) : (
-                      <ChevronDown className="h-5 w-5 text-slate-600 flex-shrink-0" />
+                      <ChevronDown className="h-5 w-5 text-slate-600 dark:text-slate-200 flex-shrink-0" />
                     )}
                   </button>
-                  {expandedFaq === faq.id && <p className="text-slate-600 pt-2 pb-1 text-sm">{faq.answer}</p>}
+                  {expandedFaq === faq.id && (
+                    <p className="text-slate-600 dark:text-slate-300 pt-2 pb-1 text-sm">{faq.answer}</p>
+                  )}
                 </div>
               ))}
             </div>

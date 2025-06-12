@@ -200,25 +200,25 @@ export default function PricingPage() {
     const colorMap = {
       green: {
         bg: "bg-green-500",
-        text: "text-green-600",
+        text: "text-green-600 dark:text-green-400",
         border: "border-green-500",
         hover: "hover:bg-green-600",
       },
       blue: {
         bg: "bg-blue-500",
-        text: "text-blue-600",
+        text: "text-blue-600 dark:text-blue-400",
         border: "border-blue-500",
         hover: "hover:bg-blue-600",
       },
       purple: {
         bg: "bg-purple-500",
-        text: "text-purple-600",
+        text: "text-purple-600 dark:text-purple-400",
         border: "border-purple-500",
         hover: "hover:bg-purple-600",
       },
       yellow: {
         bg: "bg-yellow-500",
-        text: "text-yellow-600",
+        text: "text-yellow-600 dark:text-yellow-400",
         border: "border-yellow-500",
         hover: "hover:bg-yellow-600",
       },
@@ -227,12 +227,14 @@ export default function PricingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-12 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 py-12 px-4">
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-16">
-          <h1 className="text-4xl font-bold text-slate-800 mb-4">Choose Your Research Analysis Plan</h1>
-          <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+          <h1 className="text-4xl font-bold text-slate-800 dark:text-slate-100 mb-4">
+            Choose Your Research Analysis Plan
+          </h1>
+          <p className="text-xl text-slate-600 dark:text-slate-300 max-w-3xl mx-auto">
             Professional AI-powered research paper analysis with flexible credit-based pricing. Perfect for students,
             researchers, and institutions.
           </p>
@@ -243,8 +245,8 @@ export default function PricingPage() {
           {plans.map((plan) => (
             <div
               key={plan.id}
-              className={`relative bg-white rounded-2xl shadow-xl border-2 transition-all duration-300 hover:shadow-2xl hover:scale-105 ${
-                plan.popular ? "border-blue-500 mt-3" : "border-slate-200"
+              className={`relative bg-white dark:bg-slate-800 rounded-2xl shadow-xl border-2 transition-all duration-300 hover:shadow-2xl hover:scale-105 ${
+                plan.popular ? "border-blue-500" : "border-slate-200 dark:border-slate-700"
               }`}
             >
               {plan.popular && (
@@ -263,16 +265,18 @@ export default function PricingPage() {
                   >
                     {plan.icon}
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-800 mb-2">{plan.name}</h3>
+                  <h3 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-2">{plan.name}</h3>
                   {plan.id !== "institutional" ? (
                     <div className="mb-4">
-                      <div className="text-4xl font-bold text-slate-800">₹{plan.price}</div>
-                      <div className="text-sm text-slate-600">₹{plan.pricePerCredit.toFixed(2)} per credit</div>
+                      <div className="text-4xl font-bold text-slate-800 dark:text-slate-100">₹{plan.price}</div>
+                      <div className="text-sm text-slate-600 dark:text-slate-400">
+                        ₹{plan.pricePerCredit.toFixed(2)} per credit
+                      </div>
                     </div>
                   ) : (
                     <div className="mb-4">
-                      <div className="text-4xl font-bold text-slate-800">Custom</div>
-                      <div className="text-sm text-slate-600">Contact for quote</div>
+                      <div className="text-4xl font-bold text-slate-800 dark:text-slate-100">Custom</div>
+                      <div className="text-sm text-slate-600 dark:text-slate-400">Contact for quote</div>
                     </div>
                   )}
                 </div>
@@ -281,13 +285,15 @@ export default function PricingPage() {
                 <div className="mb-6">
                   {plan.id !== "institutional" && (
                     <div className="grid grid-cols-2 gap-4 mb-4 text-sm">
-                      <div className="text-center p-3 bg-slate-50 rounded-lg">
-                        <div className="font-semibold text-slate-800">{plan.credits}</div>
-                        <div className="text-slate-600">Credits</div>
+                      <div className="text-center p-3 bg-slate-50 dark:bg-slate-700 rounded-lg">
+                        <div className="font-semibold text-slate-800 dark:text-slate-100">{plan.credits}</div>
+                        <div className="text-slate-600 dark:text-slate-400">Credits</div>
                       </div>
-                      <div className="text-center p-3 bg-slate-50 rounded-lg">
-                        <div className="font-semibold text-slate-800">~{plan.estimatedAnalyses}</div>
-                        <div className="text-slate-600">Analyses</div>
+                      <div className="text-center p-3 bg-slate-50 dark:bg-slate-700 rounded-lg">
+                        <div className="font-semibold text-slate-800 dark:text-slate-100">
+                          ~{plan.estimatedAnalyses}
+                        </div>
+                        <div className="text-slate-600 dark:text-slate-400">Analyses</div>
                       </div>
                     </div>
                   )}
@@ -299,7 +305,7 @@ export default function PricingPage() {
                     {plan.features.map((feature, index) => (
                       <li key={index} className="flex items-start gap-3">
                         <Check className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" />
-                        <span className="text-sm text-slate-600">{feature}</span>
+                        <span className="text-sm text-slate-600 dark:text-slate-300">{feature}</span>
                       </li>
                     ))}
                   </ul>
@@ -338,23 +344,28 @@ export default function PricingPage() {
         </div>
 
         {/* FAQ Section */}
-        <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
-          <h2 className="text-2xl font-bold text-slate-800 mb-8 text-center">Frequently Asked Questions</h2>
+        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl border border-slate-200 dark:border-slate-700 p-8">
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-8 text-center">
+            Frequently Asked Questions
+          </h2>
           <div className="space-y-4">
             {faqs.map((faq) => (
-              <div key={faq.id} className="border-b border-slate-100 last:border-b-0 pb-4 last:pb-0">
+              <div
+                key={faq.id}
+                className="border-b border-slate-100 dark:border-slate-700 last:border-b-0 pb-4 last:pb-0"
+              >
                 <button
                   className="w-full flex items-center justify-between py-2 text-left"
                   onClick={() => toggleFaq(faq.id)}
                 >
-                  <h3 className="text-lg font-semibold text-slate-800">{faq.question}</h3>
+                  <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">{faq.question}</h3>
                   {expandedFaq === faq.id ? (
-                    <ChevronUp className="h-5 w-5 text-slate-600 flex-shrink-0" />
+                    <ChevronUp className="h-5 w-5 text-slate-600 dark:text-slate-400 flex-shrink-0" />
                   ) : (
-                    <ChevronDown className="h-5 w-5 text-slate-600 flex-shrink-0" />
+                    <ChevronDown className="h-5 w-5 text-slate-600 dark:text-slate-400 flex-shrink-0" />
                   )}
                 </button>
-                {expandedFaq === faq.id && <p className="text-slate-600 pt-2 pb-1">{faq.answer}</p>}
+                {expandedFaq === faq.id && <p className="text-slate-600 dark:text-slate-300 pt-2 pb-1">{faq.answer}</p>}
               </div>
             ))}
           </div>
@@ -362,7 +373,7 @@ export default function PricingPage() {
 
         {/* Trust Indicators */}
         <div className="mt-16 text-center">
-          <div className="flex items-center justify-center gap-8 text-slate-500 text-sm">
+          <div className="flex items-center justify-center gap-8 text-slate-500 dark:text-slate-400 text-sm">
             <div className="flex items-center gap-2">
               <div className="w-3 h-3 bg-green-500 rounded-full"></div>
               <span>Secure Payment</span>

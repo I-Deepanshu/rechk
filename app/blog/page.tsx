@@ -118,19 +118,19 @@ export default function BlogPage() {
   const regularPosts = blogPosts.slice(1)
 
   return (
-    <div className="container mx-auto px-4 py-16">
+    <div className="container mx-auto px-4 py-16 bg-white dark:bg-slate-900 min-h-screen">
       <div className="text-center mb-16">
         <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           RECHK Blog
         </h1>
-        <p className="text-xl text-slate-600 max-w-2xl mx-auto">
+        <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
           Insights, tips, and resources to help you excel in academic research and publishing
         </p>
       </div>
 
       {/* Featured Post */}
       <div className="mb-20">
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-3xl overflow-hidden shadow-xl border border-blue-100">
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl overflow-hidden shadow-xl border border-blue-100 dark:border-blue-800">
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="relative h-80 lg:h-full">
               <Image
@@ -146,21 +146,23 @@ export default function BlogPage() {
             </div>
             <div className="p-8 lg:p-12 flex flex-col justify-center">
               <div className="flex items-center gap-4 mb-4">
-                <span className="text-blue-600 font-semibold text-sm bg-blue-100 px-3 py-1 rounded-full">
+                <span className="text-blue-600 dark:text-blue-400 font-semibold text-sm bg-blue-100 dark:bg-blue-900 px-3 py-1 rounded-full">
                   {featuredPost.category}
                 </span>
-                <span className="text-slate-500 text-sm">{featuredPost.readTime}</span>
+                <span className="text-slate-500 dark:text-slate-400 text-sm">{featuredPost.readTime}</span>
               </div>
-              <h2 className="text-3xl lg:text-4xl font-bold mb-4 leading-tight">{featuredPost.title}</h2>
-              <p className="text-slate-600 mb-6 text-lg leading-relaxed">{featuredPost.excerpt}</p>
+              <h2 className="text-3xl lg:text-4xl font-bold mb-4 leading-tight text-slate-800 dark:text-slate-100">
+                {featuredPost.title}
+              </h2>
+              <p className="text-slate-600 dark:text-slate-300 mb-6 text-lg leading-relaxed">{featuredPost.excerpt}</p>
               <div className="flex items-center mb-8">
                 <div className="w-12 h-12 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold mr-4">
                   {featuredPost.author.split(" ")[0][0]}
                   {featuredPost.author.split(" ")[1][0]}
                 </div>
                 <div>
-                  <p className="font-semibold text-slate-800">{featuredPost.author}</p>
-                  <p className="text-sm text-slate-500">{featuredPost.date}</p>
+                  <p className="font-semibold text-slate-800 dark:text-slate-100">{featuredPost.author}</p>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">{featuredPost.date}</p>
                 </div>
               </div>
               <Link
@@ -188,7 +190,7 @@ export default function BlogPage() {
           ].map((category) => (
             <button
               key={category}
-              className="px-4 py-2 rounded-full border border-slate-200 hover:border-blue-300 hover:bg-blue-50 transition-all duration-300 text-sm font-medium"
+              className="px-4 py-2 rounded-full border border-slate-200 dark:border-slate-600 hover:border-blue-300 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-blue-900 transition-all duration-300 text-sm font-medium text-slate-700 dark:text-slate-300"
             >
               {category}
             </button>
@@ -201,7 +203,7 @@ export default function BlogPage() {
         {regularPosts.map((post) => (
           <article
             key={post.id}
-            className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-100 group hover:-translate-y-2"
+            className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 border border-slate-100 dark:border-slate-700 group hover:-translate-y-2"
           >
             <div className="relative h-48 overflow-hidden">
               <Image
@@ -214,15 +216,17 @@ export default function BlogPage() {
             </div>
             <div className="p-6">
               <div className="flex items-center justify-between mb-3">
-                <span className="text-blue-600 font-semibold text-xs bg-blue-50 px-2 py-1 rounded-full">
+                <span className="text-blue-600 dark:text-blue-400 font-semibold text-xs bg-blue-50 dark:bg-blue-900 px-2 py-1 rounded-full">
                   {post.category}
                 </span>
-                <span className="text-slate-500 text-xs">{post.readTime}</span>
+                <span className="text-slate-500 dark:text-slate-400 text-xs">{post.readTime}</span>
               </div>
-              <h3 className="text-xl font-bold mb-3 group-hover:text-blue-600 transition-colors line-clamp-2">
+              <h3 className="text-xl font-bold mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 text-slate-800 dark:text-slate-100">
                 {post.title}
               </h3>
-              <p className="text-slate-600 text-sm mb-4 line-clamp-3 leading-relaxed">{post.excerpt}</p>
+              <p className="text-slate-600 dark:text-slate-300 text-sm mb-4 line-clamp-3 leading-relaxed">
+                {post.excerpt}
+              </p>
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <div className="w-8 h-8 rounded-full bg-gradient-to-r from-blue-400 to-purple-400 flex items-center justify-center text-white font-bold text-xs mr-3">
@@ -230,13 +234,13 @@ export default function BlogPage() {
                     {post.author.split(" ")[1][0]}
                   </div>
                   <div>
-                    <p className="text-xs font-semibold text-slate-700">{post.author}</p>
-                    <p className="text-xs text-slate-500">{post.date}</p>
+                    <p className="text-xs font-semibold text-slate-700 dark:text-slate-300">{post.author}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">{post.date}</p>
                   </div>
                 </div>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="text-blue-600 hover:text-blue-800 text-sm font-semibold flex items-center group-hover:translate-x-1 transition-transform"
+                  className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 text-sm font-semibold flex items-center group-hover:translate-x-1 transition-transform"
                 >
                   Read More →
                 </Link>
@@ -247,11 +251,11 @@ export default function BlogPage() {
       </div>
 
       {/* Newsletter Signup */}
-      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 rounded-3xl p-8 md:p-16 relative overflow-hidden">
+      <div className="bg-gradient-to-r from-slate-900 via-blue-900 to-slate-900 dark:from-slate-950 dark:via-blue-950 dark:to-slate-950 rounded-3xl p-8 md:p-16 relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-br from-transparent via-white/5 to-transparent"></div>
         <div className="max-w-3xl mx-auto text-center relative z-10">
           <h2 className="text-4xl font-bold text-white mb-4">Stay Ahead in Research</h2>
-          <p className="text-blue-100 mb-8 text-lg">
+          <p className="text-blue-100 dark:text-blue-200 mb-8 text-lg">
             Join thousands of researchers who get our weekly insights on academic publishing, AI tools, and research
             trends.
           </p>
@@ -259,7 +263,7 @@ export default function BlogPage() {
             <input
               type="email"
               placeholder="Enter your email address"
-              className="flex-1 px-6 py-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 text-slate-800 placeholder-slate-500"
+              className="flex-1 px-6 py-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 text-slate-800 dark:text-slate-100 placeholder-slate-500 dark:placeholder-slate-400 bg-white dark:bg-slate-800"
               required
             />
             <button
@@ -269,7 +273,7 @@ export default function BlogPage() {
               Subscribe
             </button>
           </form>
-          <p className="text-xs text-blue-200 mt-6">
+          <p className="text-xs text-blue-200 dark:text-blue-300 mt-6">
             ✨ Free forever • 📧 Weekly insights • 🚫 No spam • 🔒 Privacy protected
           </p>
         </div>

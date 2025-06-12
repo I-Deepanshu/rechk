@@ -242,28 +242,30 @@ export default function UploadPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 relative overflow-hidden">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 relative overflow-hidden">
       <FloatingElements3D />
 
       <div className="max-w-4xl mx-auto py-12 px-4 relative z-10">
         <div className="text-center mb-8">
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-800 to-blue-600 bg-clip-text text-transparent mb-4">
+          <h1 className="text-4xl font-bold bg-gradient-to-r from-slate-800 to-blue-600 dark:from-slate-100 dark:to-blue-400 bg-clip-text text-transparent mb-4">
             Upload Research Paper
           </h1>
-          <p className="text-lg text-slate-600 max-w-2xl mx-auto">
+          <p className="text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
             Upload your research paper for comprehensive AI-powered analysis including plagiarism detection, AI content
             identification, and publication readiness assessment.
           </p>
         </div>
 
         {/* Credits Info */}
-        <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-6 mb-8">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 p-6 mb-8">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <Coins className="h-6 w-6 text-blue-600" />
+              <Coins className="h-6 w-6 text-blue-600 dark:text-blue-400" />
               <div>
-                <h3 className="text-lg font-semibold text-slate-800">Available Credits: {credits}</h3>
-                <p className="text-sm text-slate-600">
+                <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">
+                  Available Credits: {credits}
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300">
                   Required for this analysis: {requiredCredits} credit{requiredCredits !== 1 ? "s" : ""}
                 </p>
               </div>
@@ -279,10 +281,10 @@ export default function UploadPage() {
           </div>
 
           {hasInsufficientCredits && (
-            <div className="mt-4 p-3 bg-red-50 border border-red-200 rounded-lg">
+            <div className="mt-4 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
               <div className="flex items-center gap-2">
                 <AlertCircle className="h-4 w-4 text-red-500" />
-                <p className="text-sm text-red-700">
+                <p className="text-sm text-red-700 dark:text-red-400">
                   Insufficient credits. You need {requiredCredits} credits but only have {credits}.
                 </p>
               </div>
@@ -290,20 +292,20 @@ export default function UploadPage() {
           )}
         </div>
 
-        <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 p-8">
+        <div className="bg-white/80 dark:bg-slate-800/80 backdrop-blur-lg rounded-2xl shadow-xl border border-white/20 dark:border-slate-700/20 p-8">
           <form onSubmit={handleSubmit} className="space-y-8">
             {/* Document File Upload */}
             <div>
-              <label className="block text-slate-700 text-sm font-semibold mb-3" htmlFor="paper">
+              <label className="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-3" htmlFor="paper">
                 Research Paper (PDF, DOC, DOCX) <span className="text-red-500">*</span>
               </label>
               <div
                 className={`border-2 border-dashed rounded-xl p-8 transition-all duration-300 ${
                   dragActive
-                    ? "border-blue-500 bg-blue-50/50"
+                    ? "border-blue-500 bg-blue-50/50 dark:bg-blue-900/20"
                     : fileError
-                      ? "border-red-400 bg-red-50/50"
-                      : "border-slate-300 hover:border-slate-400"
+                      ? "border-red-400 bg-red-50/50 dark:bg-red-900/20"
+                      : "border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500"
                 }`}
                 onDragEnter={handleFileDrag}
                 onDragOver={handleFileDrag}
@@ -315,8 +317,10 @@ export default function UploadPage() {
                     <div className="space-y-3">
                       <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
                       <div>
-                        <p className="text-lg font-medium text-slate-700">{file.name}</p>
-                        <p className="text-sm text-slate-500">{(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                        <p className="text-lg font-medium text-slate-700 dark:text-slate-300">{file.name}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                          {(file.size / 1024 / 1024).toFixed(2)} MB
+                        </p>
                       </div>
                       <button
                         type="button"
@@ -324,17 +328,19 @@ export default function UploadPage() {
                           setFile(null)
                           if (fileInputRef.current) fileInputRef.current.value = ""
                         }}
-                        className="text-sm text-red-600 hover:text-red-800 font-medium"
+                        className="text-sm text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 font-medium"
                       >
                         Remove File
                       </button>
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      <Upload className="mx-auto h-16 w-16 text-slate-400" />
+                      <Upload className="mx-auto h-16 w-16 text-slate-400 dark:text-slate-500" />
                       <div>
-                        <p className="text-lg font-medium text-slate-700">Drag and drop your document here</p>
-                        <p className="text-sm text-slate-500">or click to browse files</p>
+                        <p className="text-lg font-medium text-slate-700 dark:text-slate-300">
+                          Drag and drop your document here
+                        </p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">or click to browse files</p>
                       </div>
                       <button
                         type="button"
@@ -355,26 +361,30 @@ export default function UploadPage() {
                 </div>
               </div>
               {fileError && (
-                <p className="mt-2 text-sm text-red-600 flex items-center">
+                <p className="mt-2 text-sm text-red-600 dark:text-red-400 flex items-center">
                   <AlertCircle className="h-4 w-4 mr-1" /> {fileError}
                 </p>
               )}
-              <p className="mt-2 text-xs text-slate-500">Accepted formats: PDF, DOC, DOCX. Maximum file size: 50MB</p>
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                Accepted formats: PDF, DOC, DOCX. Maximum file size: 50MB
+              </p>
             </div>
 
             {/* ZIP File Upload (Optional) */}
             <div>
-              <label className="block text-slate-700 text-sm font-semibold mb-3" htmlFor="zip">
+              <label className="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-3" htmlFor="zip">
                 Supplementary Materials (ZIP){" "}
-                <span className="text-xs text-slate-500 font-normal">(Optional - +0.5 credits)</span>
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-normal">
+                  (Optional - +0.5 credits)
+                </span>
               </label>
               <div
                 className={`border-2 border-dashed rounded-xl p-8 transition-all duration-300 ${
                   zipDragActive
-                    ? "border-blue-500 bg-blue-50/50"
+                    ? "border-blue-500 bg-blue-50/50 dark:bg-blue-900/20"
                     : zipError
-                      ? "border-red-400 bg-red-50/50"
-                      : "border-slate-300 hover:border-slate-400"
+                      ? "border-red-400 bg-red-50/50 dark:bg-red-900/20"
+                      : "border-slate-300 dark:border-slate-600 hover:border-slate-400 dark:hover:border-slate-500"
                 }`}
                 onDragEnter={handleZipDrag}
                 onDragOver={handleZipDrag}
@@ -386,8 +396,10 @@ export default function UploadPage() {
                     <div className="space-y-3">
                       <CheckCircle className="mx-auto h-16 w-16 text-green-500" />
                       <div>
-                        <p className="text-lg font-medium text-slate-700">{zipFile.name}</p>
-                        <p className="text-sm text-slate-500">{(zipFile.size / 1024 / 1024).toFixed(2)} MB</p>
+                        <p className="text-lg font-medium text-slate-700 dark:text-slate-300">{zipFile.name}</p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">
+                          {(zipFile.size / 1024 / 1024).toFixed(2)} MB
+                        </p>
                       </div>
                       <button
                         type="button"
@@ -395,17 +407,19 @@ export default function UploadPage() {
                           setZipFile(null)
                           if (zipInputRef.current) zipInputRef.current.value = ""
                         }}
-                        className="text-sm text-red-600 hover:text-red-800 font-medium"
+                        className="text-sm text-red-600 dark:text-red-400 hover:text-red-800 dark:hover:text-red-300 font-medium"
                       >
                         Remove File
                       </button>
                     </div>
                   ) : (
                     <div className="space-y-4">
-                      <FileText className="mx-auto h-16 w-16 text-slate-400" />
+                      <FileText className="mx-auto h-16 w-16 text-slate-400 dark:text-slate-500" />
                       <div>
-                        <p className="text-lg font-medium text-slate-700">Drag and drop your ZIP file here</p>
-                        <p className="text-sm text-slate-500">or click to browse files</p>
+                        <p className="text-lg font-medium text-slate-700 dark:text-slate-300">
+                          Drag and drop your ZIP file here
+                        </p>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">or click to browse files</p>
                       </div>
                       <button
                         type="button"
@@ -426,11 +440,11 @@ export default function UploadPage() {
                 </div>
               </div>
               {zipError && (
-                <p className="mt-2 text-sm text-red-600 flex items-center">
+                <p className="mt-2 text-sm text-red-600 dark:text-red-400 flex items-center">
                   <AlertCircle className="h-4 w-4 mr-1" /> {zipError}
                 </p>
               )}
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                 Optional: Include supplementary materials like images or data tables in a ZIP file for enhanced
                 analysis. This will use an additional 0.5 credits.
               </p>
@@ -438,14 +452,17 @@ export default function UploadPage() {
 
             {/* Target Tier Selection */}
             <div>
-              <label className="block text-slate-700 text-sm font-semibold mb-3" htmlFor="targetTier">
+              <label
+                className="block text-slate-700 dark:text-slate-300 text-sm font-semibold mb-3"
+                htmlFor="targetTier"
+              >
                 Target Journal Tier
               </label>
               <select
                 id="targetTier"
                 value={targetTier}
                 onChange={(e) => setTargetTier(e.target.value)}
-                className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white text-slate-700"
+                className="w-full px-4 py-3 border border-slate-300 dark:border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-300"
               >
                 <option value="Q1">Q1 - Top Tier Journals</option>
                 <option value="Q2">Q2 - High Quality Journals</option>
@@ -453,37 +470,39 @@ export default function UploadPage() {
                 <option value="Q4">Q4 - Emerging Journals</option>
                 <option value="general">General Assessment</option>
               </select>
-              <p className="mt-2 text-xs text-slate-500">
+              <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
                 Select the journal tier you're targeting to receive tailored analysis based on that tier's standards.
               </p>
             </div>
 
             {/* Credit Usage Preview */}
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 border border-blue-200">
+            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-xl p-6 border border-blue-200 dark:border-blue-800">
               <div className="flex items-center gap-3 mb-3">
-                <Info className="h-5 w-5 text-blue-600" />
-                <h3 className="text-lg font-semibold text-slate-800">Credit Usage Preview</h3>
+                <Info className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                <h3 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Credit Usage Preview</h3>
               </div>
               <div className="space-y-2 text-sm">
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Basic paper analysis:</span>
-                  <span className="font-medium text-slate-800">1 credit</span>
+                  <span className="text-slate-600 dark:text-slate-300">Basic paper analysis:</span>
+                  <span className="font-medium text-slate-800 dark:text-slate-100">1 credit</span>
                 </div>
                 {zipFile && (
                   <div className="flex justify-between">
-                    <span className="text-slate-600">DPI file analysis:</span>
-                    <span className="font-medium text-slate-800">+0.5 credits</span>
+                    <span className="text-slate-600 dark:text-slate-300">DPI file analysis:</span>
+                    <span className="font-medium text-slate-800 dark:text-slate-100">+0.5 credits</span>
                   </div>
                 )}
-                <div className="border-t border-blue-200 pt-2 flex justify-between">
-                  <span className="font-semibold text-slate-800">Total credits required:</span>
-                  <span className="font-bold text-blue-600">
+                <div className="border-t border-blue-200 dark:border-blue-700 pt-2 flex justify-between">
+                  <span className="font-semibold text-slate-800 dark:text-slate-100">Total credits required:</span>
+                  <span className="font-bold text-blue-600 dark:text-blue-400">
                     {requiredCredits} credit{requiredCredits !== 1 ? "s" : ""}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-slate-600">Your available credits:</span>
-                  <span className={`font-medium ${credits >= requiredCredits ? "text-green-600" : "text-red-600"}`}>
+                  <span className="text-slate-600 dark:text-slate-300">Your available credits:</span>
+                  <span
+                    className={`font-medium ${credits >= requiredCredits ? "text-green-600 dark:text-green-400" : "text-red-600 dark:text-red-400"}`}
+                  >
                     {credits} credit{credits !== 1 ? "s" : ""}
                   </span>
                 </div>
@@ -492,17 +511,17 @@ export default function UploadPage() {
 
             {/* Error Display */}
             {error && (
-              <div className="bg-red-50 border border-red-200 rounded-xl p-4">
+              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl p-4">
                 <div className="flex items-center">
                   <AlertCircle className="h-5 w-5 text-red-500 mr-2" />
-                  <p className="text-sm text-red-700">{error}</p>
+                  <p className="text-sm text-red-700 dark:text-red-400">{error}</p>
                 </div>
               </div>
             )}
 
             {/* Loading State */}
             {loading && (
-              <div className="bg-blue-50 border border-blue-200 rounded-xl p-4">
+              <div className="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4">
                 <div className="flex items-center">
                   <svg
                     className="animate-spin h-5 w-5 text-blue-500 mr-2"
@@ -524,7 +543,9 @@ export default function UploadPage() {
                       d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                     ></path>
                   </svg>
-                  <p className="text-sm text-blue-700">Processing your upload and starting analysis...</p>
+                  <p className="text-sm text-blue-700 dark:text-blue-300">
+                    Processing your upload and starting analysis...
+                  </p>
                 </div>
               </div>
             )}
@@ -536,7 +557,7 @@ export default function UploadPage() {
                 disabled={!file || loading || hasInsufficientCredits}
                 className={`px-8 py-4 text-white font-semibold rounded-xl transition-all duration-300 transform ${
                   !file || loading || hasInsufficientCredits
-                    ? "bg-slate-300 cursor-not-allowed"
+                    ? "bg-slate-300 dark:bg-slate-600 cursor-not-allowed"
                     : "bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 hover:scale-105 shadow-lg hover:shadow-xl"
                 }`}
               >
