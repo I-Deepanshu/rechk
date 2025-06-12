@@ -1,28 +1,12 @@
 "use client"
 
-import { useEffect, useState, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 
-interface NeuralNetworkProps {
+interface NeuralNetworkVisualizationProps {
   plagiarismScore: number
   aiScore: number
   qualityScore: number
   predictedTier: string
-}
-
-interface Node {
-  x: number
-  y: number
-  value: number
-  label: string
-  color: string
-  active: boolean
-}
-
-interface Connection {
-  from: Node
-  to: Node
-  weight: number
-  active: boolean
 }
 
 export function NeuralNetworkVisualization({
@@ -30,240 +14,260 @@ export function NeuralNetworkVisualization({
   aiScore,
   qualityScore,
   predictedTier,
-}: NeuralNetworkProps) {
-  const [mounted, setMounted] = useState(false)
-  const [animationPhase, setAnimationPhase] = useState(0)
+}: NeuralNetworkVisualizationProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const animationRef = useRef<number>()
+  const [dimensions, setDimensions] = useState({ width: 0, height: 0 })
+  const [isClient, setIsClient] = useState(false)
 
   useEffect(() => {
-    setMounted(true)
-
-    const animate = () => {
-      setAnimationPhase((prev) => (prev + 0.02) % (Math.PI * 2))
-      animationRef.current = requestAnimationFrame(animate)
-    }
-
-    animationRef.current = requestAnimationFrame(animate)
-
-    return () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current)
+    setIsClient(true)
+    const handleResize = () => {
+      if (canvasRef.current) {
+        const container = canvasRef.current.parentElement
+        if (container) {
+          setDimensions({
+            width: container.clientWidth,
+            height: container.clientHeight,
+          })
+        }
       }
     }
+
+    handleResize()
+    window.addEventListener("resize", handleResize)
+    return () => window.removeEventListener("resize", handleResize)
   }, [])
 
   useEffect(() => {
-    if (!mounted || !canvasRef.current) return
+    if (!canvasRef.current || dimensions.width === 0 || !isClient) return
 
     const canvas = canvasRef.current
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    // Set canvas size
-    const rect = canvas.getBoundingClientRect()
-    canvas.width = rect.width * window.devicePixelRatio
-    canvas.height = rect.height * window.devicePixelRatio
-    ctx.scale(window.devicePixelRatio, window.devicePixelRatio)
-
-    const width = rect.width
-    const height = rect.height
+    // Set canvas dimensions
+    canvas.width = dimensions.width
+    canvas.height = dimensions.height
 
     // Clear canvas
-    ctx.clearRect(0, 0, width, height)
+    ctx.clearRect(0, 0, canvas.width, canvas.height)
 
     // Define network structure
-    const inputLayer: Node[] = [
-      { x: 80, y: height * 0.2, value: plagiarismScore, label: "Plagiarism", color: "#EF4444", active: true },
-      { x: 80, y: height * 0.4, value: aiScore, label: "AI Content", color: "#8B5CF6", active: true },
-      { x: 80, y: height * 0.6, value: qualityScore, label: "Quality", color: "#10B981", active: true },
-      { x: 80, y: height * 0.8, value: 85, label: "Structure", color: "#3B82F6", active: true },
+    const inputNodes = [
+      { label: "Plagiarism", value: plagiarismScore, color: "#8b5cf6" }, // Purple
+      { label: "AI Content", value: aiScore, color: "#10b981" }, // Green
+      { label: "Quality", value: qualityScore, color: "#10b981" }, // Green
+      { label: "Structure", value: 85, color: "#3b82f6" }, // Blue
     ]
 
-    const hiddenLayer1: Node[] = [
-      { x: width * 0.35, y: height * 0.25, value: 0, label: "H1", color: "#6366F1", active: false },
-      { x: width * 0.35, y: height * 0.45, value: 0, label: "H2", color: "#6366F1", active: false },
-      { x: width * 0.35, y: height * 0.65, value: 0, label: "H3", color: "#6366F1", active: false },
+    const hiddenLayer1Nodes = [
+      { x: 0, y: -80, active: true },
+      { x: 0, y: 0, active: true },
+      { x: 0, y: 80, active: true },
     ]
 
-    const hiddenLayer2: Node[] = [
-      { x: width * 0.65, y: height * 0.3, value: 0, label: "H4", color: "#8B5CF6", active: false },
-      { x: width * 0.65, y: height * 0.6, value: 0, label: "H5", color: "#8B5CF6", active: false },
+    const hiddenLayer2Nodes = [
+      { x: 0, y: -40, active: false },
+      { x: 0, y: 40, active: false },
     ]
 
-    const outputLayer: Node[] = [
-      {
-        x: width - 80,
-        y: height * 0.5,
-        value: qualityScore,
-        label: `${predictedTier} Prediction`,
-        color: "#059669",
-        active: true,
-      },
-    ]
+    const outputNode = { label: `${predictedTier} Prediction`, value: qualityScore, color: "#10b981" } // Green
 
-    // Calculate hidden layer values based on inputs
-    hiddenLayer1.forEach((node, i) => {
-      node.value = inputLayer.reduce((sum, input) => sum + input.value * 0.25, 0) + Math.sin(animationPhase + i) * 10
-      node.active = node.value > 30
-    })
-
-    hiddenLayer2.forEach((node, i) => {
-      node.value = hiddenLayer1.reduce((sum, hidden) => sum + hidden.value * 0.33, 0) + Math.cos(animationPhase + i) * 8
-      node.active = node.value > 40
-    })
-
-    // Create connections
-    const connections: Connection[] = []
-
-    // Input to hidden layer 1
-    inputLayer.forEach((input) => {
-      hiddenLayer1.forEach((hidden) => {
-        connections.push({
-          from: input,
-          to: hidden,
-          weight: Math.random() * 0.8 + 0.2,
-          active: input.active && hidden.active,
-        })
-      })
-    })
-
-    // Hidden layer 1 to hidden layer 2
-    hiddenLayer1.forEach((hidden1) => {
-      hiddenLayer2.forEach((hidden2) => {
-        connections.push({
-          from: hidden1,
-          to: hidden2,
-          weight: Math.random() * 0.8 + 0.2,
-          active: hidden1.active && hidden2.active,
-        })
-      })
-    })
-
-    // Hidden layer 2 to output
-    hiddenLayer2.forEach((hidden) => {
-      outputLayer.forEach((output) => {
-        connections.push({
-          from: hidden,
-          to: output,
-          weight: Math.random() * 0.8 + 0.2,
-          active: hidden.active && output.active,
-        })
-      })
-    })
+    // Calculate positions
+    const margin = 80
+    const inputX = margin
+    const hiddenLayer1X = canvas.width * 0.4
+    const hiddenLayer2X = canvas.width * 0.7
+    const outputX = canvas.width - margin
+    const inputSpacing = canvas.height / (inputNodes.length + 1)
+    const centerY = canvas.height / 2
 
     // Draw connections
-    connections.forEach((conn) => {
+    ctx.lineWidth = 1
+    ctx.strokeStyle = "rgba(100, 116, 139, 0.2)" // slate-500 with opacity
+
+    // Draw connections from input to hidden layer 1
+    inputNodes.forEach((_, i) => {
+      const startX = inputX
+      const startY = (i + 1) * inputSpacing
+
+      hiddenLayer1Nodes.forEach((node) => {
+        ctx.beginPath()
+        ctx.moveTo(startX, startY)
+        ctx.lineTo(hiddenLayer1X, centerY + node.y)
+        ctx.stroke()
+      })
+    })
+
+    // Draw connections from hidden layer 1 to hidden layer 2
+    hiddenLayer1Nodes.forEach((node1) => {
+      hiddenLayer2Nodes.forEach((node2) => {
+        ctx.beginPath()
+        ctx.moveTo(hiddenLayer1X, centerY + node1.y)
+        ctx.lineTo(hiddenLayer2X, centerY + node2.y)
+        ctx.stroke()
+      })
+    })
+
+    // Draw connections from hidden layer 2 to output
+    hiddenLayer2Nodes.forEach((node) => {
       ctx.beginPath()
-      ctx.moveTo(conn.from.x, conn.from.y)
-      ctx.lineTo(conn.to.x, conn.to.y)
-
-      if (conn.active) {
-        ctx.strokeStyle = `rgba(59, 130, 246, ${conn.weight * 0.8})`
-        ctx.lineWidth = 2 + Math.sin(animationPhase) * 0.5
-      } else {
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.3)"
-        ctx.lineWidth = 1
-      }
-
+      ctx.moveTo(hiddenLayer2X, centerY + node.y)
+      ctx.lineTo(outputX, centerY)
       ctx.stroke()
     })
 
     // Draw nodes
-    const drawNodes = (nodes: Node[]) => {
-      nodes.forEach((node) => {
-        const radius = 15 + (node.active ? Math.sin(animationPhase) * 3 : 0)
+    const drawNode = (
+      x: number,
+      y: number,
+      radius: number,
+      color: string,
+      isActive = true,
+      label?: string,
+      value?: number,
+    ) => {
+      ctx.beginPath()
+      ctx.arc(x, y, radius, 0, Math.PI * 2)
 
-        // Node circle
-        ctx.beginPath()
-        ctx.arc(node.x, node.y, radius, 0, Math.PI * 2)
-        ctx.fillStyle = node.active ? node.color : "#E2E8F0"
-        ctx.fill()
+      if (isActive) {
+        ctx.fillStyle = color
+      } else {
+        // For inactive nodes, use a lighter color
+        ctx.fillStyle = "rgba(203, 213, 225, 0.3)" // slate-300 with opacity for light mode
 
-        // Node border
-        ctx.beginPath()
-        ctx.arc(node.x, node.y, radius, 0, Math.PI * 2)
-        ctx.strokeStyle = node.active ? "#FFFFFF" : "#CBD5E1"
-        ctx.lineWidth = 2
-        ctx.stroke()
+        // Check if we're in dark mode by looking at the document's class
+        if (isClient && document.documentElement.classList.contains("dark")) {
+          ctx.fillStyle = "rgba(71, 85, 105, 0.3)" // slate-600 with opacity for dark mode
+        }
+      }
 
-        // Node value (for input and output)
-        if (node.active && (inputLayer.includes(node) || outputLayer.includes(node))) {
-          ctx.fillStyle = "#FFFFFF"
-          ctx.font = "bold 10px Inter"
+      ctx.fill()
+
+      if (label) {
+        ctx.font = "14px Inter, system-ui, sans-serif"
+        ctx.fillStyle =
+          isClient && document.documentElement.classList.contains("dark")
+            ? "rgba(226, 232, 240, 0.8)" // slate-200 for dark mode
+            : "rgba(71, 85, 105, 0.8)" // slate-600 for light mode
+        ctx.textAlign = x < canvas.width / 2 ? "right" : "left"
+        ctx.textBaseline = "middle"
+        const textX = x < canvas.width / 2 ? x - 15 : x + 15
+        ctx.fillText(label, textX, y)
+
+        if (value !== undefined) {
+          const valueText = typeof value === "number" ? Math.round(value).toString() : value
+          ctx.font = "bold 16px Inter, system-ui, sans-serif"
+          ctx.fillStyle = color
+          const valueY = y - 25
+
+          // Draw a small circle with the value
+          ctx.beginPath()
+          ctx.arc(x, y - 40, 15, 0, Math.PI * 2)
+          ctx.fillStyle =
+            isClient && document.documentElement.classList.contains("dark")
+              ? "rgba(30, 41, 59, 0.7)" // slate-800 with opacity for dark mode
+              : "rgba(255, 255, 255, 0.7)" // white with opacity for light mode
+          ctx.fill()
+          ctx.fillStyle = color
           ctx.textAlign = "center"
           ctx.textBaseline = "middle"
-          ctx.fillText(Math.round(node.value).toString(), node.x, node.y)
+          ctx.fillText(valueText, x, y - 40)
         }
-      })
+      }
     }
 
-    drawNodes(inputLayer)
-    drawNodes(hiddenLayer1)
-    drawNodes(hiddenLayer2)
-    drawNodes(outputLayer)
+    // Draw input nodes
+    inputNodes.forEach((node, i) => {
+      drawNode(inputX, (i + 1) * inputSpacing, 12, node.color, true, node.label, node.value)
+    })
 
-    // Draw labels
-    const drawLabels = (nodes: Node[]) => {
-      nodes.forEach((node) => {
-        ctx.fillStyle = "#475569"
-        ctx.font = "12px Inter"
-        ctx.textAlign = "center"
-        ctx.textBaseline = "top"
-        ctx.fillText(node.label, node.x, node.y + 25)
-      })
-    }
+    // Draw hidden layer 1 nodes
+    hiddenLayer1Nodes.forEach((node) => {
+      drawNode(hiddenLayer1X, centerY + node.y, 12, "#4f46e5", node.active) // Indigo-600
+    })
 
-    drawLabels(inputLayer)
-    drawLabels(outputLayer)
+    // Draw hidden layer 2 nodes
+    hiddenLayer2Nodes.forEach((node) => {
+      drawNode(hiddenLayer2X, centerY + node.y, 12, "#4f46e5", node.active)
+    })
 
-    // Draw layer labels
-    ctx.fillStyle = "#64748B"
-    ctx.font = "bold 14px Inter"
+    // Draw output node
+    drawNode(outputX, centerY, 12, outputNode.color, true, outputNode.label, outputNode.value)
+
+    // Draw section labels
+    ctx.font = "bold 16px Inter, system-ui, sans-serif"
+    ctx.fillStyle =
+      isClient && document.documentElement.classList.contains("dark")
+        ? "rgba(226, 232, 240, 0.8)" // slate-200 for dark mode
+        : "rgba(71, 85, 105, 0.8)" // slate-600 for light mode
     ctx.textAlign = "center"
+    ctx.fillText("Analysis Flow", inputX, 30)
+    ctx.fillText("Hidden Layers", (hiddenLayer1X + hiddenLayer2X) / 2, 30)
+    ctx.fillText("Output", outputX, 30)
 
-    ctx.fillText("Input Layer", 80, 30)
-    ctx.fillText("Hidden Layers", width * 0.5, 30)
-    ctx.fillText("Output", width - 80, 30)
-  }, [mounted, animationPhase, plagiarismScore, aiScore, qualityScore, predictedTier])
+    // Draw legend
+    const legendY = canvas.height - 40
+    ctx.font = "14px Inter, system-ui, sans-serif"
+    ctx.textAlign = "left"
+    ctx.textBaseline = "middle"
 
-  if (!mounted) {
-    return (
-      <div className="w-full h-96 bg-gradient-to-br from-slate-100 to-blue-100 rounded-xl flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-4 border-b-4 border-blue-600 mx-auto mb-4"></div>
-          <div className="text-lg font-semibold text-slate-700">Loading Neural Network Analysis</div>
-        </div>
-      </div>
-    )
-  }
+    // Active connection
+    ctx.beginPath()
+    ctx.arc(canvas.width - 180, legendY, 6, 0, Math.PI * 2)
+    ctx.fillStyle = "#4f46e5" // Indigo-600
+    ctx.fill()
+    ctx.fillStyle =
+      isClient && document.documentElement.classList.contains("dark")
+        ? "rgba(226, 232, 240, 0.8)" // slate-200 for dark mode
+        : "rgba(71, 85, 105, 0.8)" // slate-600 for light mode
+    ctx.fillText("Active Connection", canvas.width - 165, legendY)
+
+    // Inactive node
+    ctx.beginPath()
+    ctx.arc(canvas.width - 180, legendY - 25, 6, 0, Math.PI * 2)
+    ctx.fillStyle =
+      isClient && document.documentElement.classList.contains("dark")
+        ? "rgba(71, 85, 105, 0.3)" // slate-600 with opacity for dark mode
+        : "rgba(203, 213, 225, 0.3)" // slate-300 with opacity for light mode
+    ctx.fill()
+    ctx.fillStyle =
+      isClient && document.documentElement.classList.contains("dark")
+        ? "rgba(226, 232, 240, 0.8)" // slate-200 for dark mode
+        : "rgba(71, 85, 105, 0.8)" // slate-600 for light mode
+    ctx.fillText("Inactive Node", canvas.width - 165, legendY - 25)
+
+    // Draw analysis flow info box
+    ctx.fillStyle =
+      isClient && document.documentElement.classList.contains("dark")
+        ? "rgba(30, 41, 59, 0.7)" // slate-800 with opacity for dark mode
+        : "rgba(255, 255, 255, 0.9)" // white with opacity for light mode
+    ctx.strokeStyle =
+      isClient && document.documentElement.classList.contains("dark")
+        ? "rgba(71, 85, 105, 0.3)" // slate-600 with opacity for dark mode
+        : "rgba(203, 213, 225, 0.5)" // slate-300 with opacity for light mode
+    ctx.lineWidth = 1
+    ctx.beginPath()
+    ctx.roundRect(inputX - 40, 50, 200, 80, 8)
+    ctx.fill()
+    ctx.stroke()
+
+    ctx.fillStyle =
+      isClient && document.documentElement.classList.contains("dark")
+        ? "rgba(226, 232, 240, 0.8)" // slate-200 for dark mode
+        : "rgba(71, 85, 105, 0.8)" // slate-600 for light mode
+    ctx.textAlign = "left"
+    ctx.font = "bold 14px Inter, system-ui, sans-serif"
+    ctx.fillText("Analysis Flow", inputX - 20, 75)
+    ctx.font = "14px Inter, system-ui, sans-serif"
+    ctx.fillText("Input → Processing → Prediction", inputX - 20, 100)
+    ctx.fillText("Real-time neural activation", inputX - 20, 120)
+  }, [dimensions, plagiarismScore, aiScore, qualityScore, predictedTier, isClient])
 
   return (
-    <div className="w-full h-96 bg-gradient-to-br from-slate-100 to-blue-100 rounded-xl overflow-hidden relative border border-slate-200 shadow-lg">
-      <canvas ref={canvasRef} className="w-full h-full" style={{ width: "100%", height: "100%" }} />
-
-      {/* Legend */}
-      <div className="absolute bottom-4 right-4 bg-white/90 rounded-lg p-3 shadow-lg border border-slate-200">
-        <div className="text-xs font-semibold text-slate-700 mb-2">Neural Network Analysis</div>
-        <div className="space-y-1 text-xs">
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-blue-500"></div>
-            <span className="text-slate-600">Active Connection</span>
-          </div>
-          <div className="flex items-center gap-2">
-            <div className="w-3 h-3 rounded-full bg-slate-300"></div>
-            <span className="text-slate-600">Inactive Node</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Info Panel */}
-      <div className="absolute top-4 left-4 bg-white/90 rounded-lg p-3 shadow-lg border border-slate-200">
-        <div className="text-xs font-semibold text-slate-700 mb-2">Analysis Flow</div>
-        <div className="space-y-1 text-xs text-slate-600">
-          <div>Input → Processing → Prediction</div>
-          <div>Real-time neural activation</div>
-        </div>
+    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-4 w-full">
+      <div className="h-[400px] w-full relative">
+        <canvas ref={canvasRef} className="w-full h-full"></canvas>
       </div>
     </div>
   )
