@@ -95,7 +95,7 @@ export default function TutorialsPage() {
   const featuredTutorial = tutorials[0]
 
   return (
-    <div className="container mx-auto px-4 py-16 bg-white dark:bg-slate-900 min-h-screen">
+    <div className="container mx-auto px-4 py-16 bg-slate-50 dark:bg-slate-900 min-h-screen">
       <div className="text-center mb-16">
         <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           Tutorials & Guides
@@ -107,17 +107,17 @@ export default function TutorialsPage() {
 
       {/* Stats Section */}
       <div className="grid md:grid-cols-3 gap-6 mb-16">
-        <div className="bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-2xl p-6 text-center">
+        <div className="bg-gradient-to-r from-blue-50 to-blue-100 dark:from-blue-900/30 dark:to-blue-800/30 rounded-2xl p-6 text-center">
           <BookOpen className="h-8 w-8 text-blue-600 dark:text-blue-400 mx-auto mb-3" />
           <h3 className="text-2xl font-bold text-blue-900 dark:text-blue-100 mb-1">50+</h3>
           <p className="text-blue-700 dark:text-blue-300">Video Tutorials</p>
         </div>
-        <div className="bg-gradient-to-r from-purple-50 to-purple-100 dark:from-purple-900/20 dark:to-purple-800/20 rounded-2xl p-6 text-center">
+        <div className="bg-gradient-to-r from-purple-50 to-purple-100 dark:from-purple-900/30 dark:to-purple-800/30 rounded-2xl p-6 text-center">
           <Users className="h-8 w-8 text-purple-600 dark:text-purple-400 mx-auto mb-3" />
           <h3 className="text-2xl font-bold text-purple-900 dark:text-purple-100 mb-1">10,000+</h3>
           <p className="text-purple-700 dark:text-purple-300">Students Enrolled</p>
         </div>
-        <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/20 dark:to-green-800/20 rounded-2xl p-6 text-center">
+        <div className="bg-gradient-to-r from-green-50 to-green-100 dark:from-green-900/30 dark:to-green-800/30 rounded-2xl p-6 text-center">
           <Award className="h-8 w-8 text-green-600 dark:text-green-400 mx-auto mb-3" />
           <h3 className="text-2xl font-bold text-green-900 dark:text-green-100 mb-1">4.8/5</h3>
           <p className="text-green-700 dark:text-green-300">Average Rating</p>
@@ -126,7 +126,7 @@ export default function TutorialsPage() {
 
       {/* Featured Tutorial */}
       <div className="mb-20">
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl overflow-hidden shadow-xl border border-blue-100 dark:border-blue-800">
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-3xl overflow-hidden shadow-xl border border-blue-100 dark:border-blue-800">
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="relative h-80 lg:h-full group">
               <Image
