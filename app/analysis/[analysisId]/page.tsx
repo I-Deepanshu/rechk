@@ -44,6 +44,7 @@ interface ParsedAnalysis {
   editorialComments: string
   hasZipFile: boolean
   zipAnalysis?: string
+  targetTier?: string
 }
 
 export default function Analysis({ params }: { params: { analysisId: string } }) {
@@ -147,7 +148,7 @@ export default function Analysis({ params }: { params: { analysisId: string } })
           data: [
             `Analysis Results for ${documentFile.name}
 
-Local Model: Predicted Target Tier: ${uploadData.targetTier} (78.5%)
+Local Model: ${uploadData.targetTier}: 78.5%
 AI-Likeness Score: 15.2%
 Plagiarism: 3.8%
 Raw Word Count: 4,250
@@ -231,7 +232,7 @@ Image DPI Info:
               pdfReport,
             })
 
-            const parsed = parseAnalysisResults(analysisResults, parsedData.hasZipFile)
+            const parsed = parseAnalysisResults(analysisResults, parsedData.hasZipFile, parsedData.targetTier)
             setParsedAnalysis(parsed)
             setLoading(false)
             return
@@ -275,7 +276,7 @@ Image DPI Info:
           pdfReport,
         })
 
-        const parsed = parseAnalysisResults(analysisResults, uploadData.hasZipFile)
+        const parsed = parseAnalysisResults(analysisResults, uploadData.hasZipFile, uploadData.targetTier)
         setParsedAnalysis(parsed)
 
         // Clean up temporary storage
@@ -305,7 +306,7 @@ Image DPI Info:
     setRetrying(false)
   }
 
-  const parseAnalysisResults = (text: string, hasZipFile: boolean): ParsedAnalysis => {
+  const parseAnalysisResults = (text: string, hasZipFile: boolean, targetTier?: string): ParsedAnalysis => {
     // Extract predicted target tier and percentage - handle multiple formats
     let predictedTier = "Q1"
     let predictedTierScore = 0
@@ -384,7 +385,18 @@ Image DPI Info:
       editorialComments,
       hasZipFile,
       zipAnalysis,
+      targetTier: targetTier || "Q1",
     }
+  }
+
+  const getTargetTierStandards = (tier: string) => {
+    const standards = {
+      Q1: { publishability: 90, originality: 85, grammar: 90, structure: 85, citations: 90 },
+      Q2: { publishability: 75, originality: 70, grammar: 75, structure: 70, citations: 75 },
+      Q3: { publishability: 60, originality: 55, grammar: 60, structure: 55, citations: 60 },
+      Q4: { publishability: 45, originality: 40, grammar: 50, structure: 40, citations: 50 },
+    }
+    return standards[tier as keyof typeof standards] || standards.Q1
   }
 
   const downloadPdf = async () => {
@@ -467,11 +479,13 @@ Image DPI Info:
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-16 w-16 border-t-4 border-b-4 border-blue-600 mx-auto mb-6"></div>
-          <h2 className="text-2xl font-semibold text-slate-800 mb-2">Analyzing Your Research Paper</h2>
-          <p className="text-slate-600 max-w-md">
+          <h2 className="text-2xl font-semibold text-slate-800 dark:text-slate-100 mb-2">
+            Analyzing Your Research Paper
+          </h2>
+          <p className="text-slate-600 dark:text-slate-300 max-w-md">
             Our AI is performing comprehensive analysis including plagiarism detection, AI content identification, and
             publication readiness assessment. This may take a few minutes.
           </p>
@@ -482,13 +496,13 @@ Image DPI Info:
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
-        <div className="max-w-md text-center bg-white rounded-2xl shadow-xl p-8">
-          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <AlertTriangle className="h-8 w-8 text-red-600" />
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 flex items-center justify-center">
+        <div className="max-w-md text-center bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8">
+          <div className="w-16 h-16 bg-red-100 dark:bg-red-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertTriangle className="h-8 w-8 text-red-600 dark:text-red-400" />
           </div>
-          <h2 className="text-xl font-semibold text-slate-800 mb-4">Analysis Failed</h2>
-          <p className="text-slate-600 mb-6">{error}</p>
+          <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-4">Analysis Failed</h2>
+          <p className="text-slate-600 dark:text-slate-300 mb-6">{error}</p>
           <div className="flex gap-3 justify-center">
             <button
               onClick={retryAnalysis}
@@ -509,7 +523,7 @@ Image DPI Info:
             </button>
             <button
               onClick={() => router.push("/upload")}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50"
+              className="px-4 py-2 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700"
             >
               Upload New Paper
             </button>
@@ -521,13 +535,15 @@ Image DPI Info:
 
   if (!parsedAnalysis) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
-        <div className="max-w-md text-center bg-white rounded-2xl shadow-xl p-8">
-          <div className="w-16 h-16 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-4">
-            <AlertTriangle className="h-8 w-8 text-yellow-600" />
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 flex items-center justify-center">
+        <div className="max-w-md text-center bg-white dark:bg-slate-800 rounded-2xl shadow-xl p-8">
+          <div className="w-16 h-16 bg-amber-100 dark:bg-amber-900/20 rounded-full flex items-center justify-center mx-auto mb-4">
+            <AlertTriangle className="h-8 w-8 text-amber-600 dark:text-amber-400" />
           </div>
-          <h2 className="text-xl font-semibold text-slate-800 mb-4">No Analysis Data Found</h2>
-          <p className="text-slate-600 mb-6">We couldn't find any analysis data for this request.</p>
+          <h2 className="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-4">No Analysis Data Found</h2>
+          <p className="text-slate-600 dark:text-slate-300 mb-6">
+            We couldn't find any analysis data for this request.
+          </p>
           <button
             onClick={() => router.push("/upload")}
             className="px-6 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
@@ -539,18 +555,22 @@ Image DPI Info:
     )
   }
 
+  const targetStandards = getTargetTierStandards(parsedAnalysis.targetTier || "Q1")
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-8 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-blue-900 py-8 px-4">
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-slate-800 mb-2">Analysis Dashboard</h1>
-            <p className="text-slate-600">Comprehensive AI-powered research paper analysis results</p>
+            <h1 className="text-3xl font-bold text-slate-800 dark:text-slate-100 mb-2">Analysis Dashboard</h1>
+            <p className="text-slate-600 dark:text-slate-300">
+              Comprehensive AI-powered research paper analysis results
+            </p>
           </div>
           <div className="flex gap-4">
             <button
               onClick={() => router.push("/dashboard")}
-              className="px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors"
+              className="px-4 py-2 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 rounded-lg text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors"
             >
               View Dashboard
             </button>
@@ -599,14 +619,12 @@ Image DPI Info:
 
         {/* Neural Network Analysis Visualization */}
         <div className="mb-8">
-          <h2 className="text-2xl font-bold text-slate-800 mb-4">Neural Network Analysis</h2>
+          <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100 mb-4">Neural Network Analysis</h2>
           <NeuralNetworkVisualization
             plagiarismScore={parsedAnalysis.plagiarismScore}
             aiScore={parsedAnalysis.aiLikenessScore}
             qualityScore={
-              parsedAnalysis.predictedTier.toLowerCase() === "non-publishable"
-                ? 30
-                : 100 - parsedAnalysis.predictedTierScore
+              parsedAnalysis.predictedTier.toLowerCase() === "non-publishable" ? 30 : parsedAnalysis.predictedTierScore
             }
             predictedTier={parsedAnalysis.predictedTier}
           />
@@ -615,8 +633,8 @@ Image DPI Info:
         {/* Charts Row */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
           {/* Radar Chart */}
-          <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Quality Assessment</h2>
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Quality Assessment</h2>
             <div className="h-64">
               <RadarChart
                 data={{
@@ -625,7 +643,7 @@ Image DPI Info:
                     {
                       label: "Your Paper",
                       data: [
-                        100 - parsedAnalysis.predictedTierScore,
+                        parsedAnalysis.predictedTierScore,
                         100 - parsedAnalysis.aiLikenessScore,
                         parsedAnalysis.grammarIssues < 3 ? 90 : 70,
                         85,
@@ -636,8 +654,14 @@ Image DPI Info:
                       borderWidth: 2,
                     },
                     {
-                      label: "Q1 Standard",
-                      data: [90, 95, 95, 90, 95],
+                      label: `${parsedAnalysis.targetTier} Standard`,
+                      data: [
+                        targetStandards.publishability,
+                        targetStandards.originality,
+                        targetStandards.grammar,
+                        targetStandards.structure,
+                        targetStandards.citations,
+                      ],
                       backgroundColor: "rgba(16, 185, 129, 0.2)",
                       borderColor: "rgba(16, 185, 129, 1)",
                       borderWidth: 2,
@@ -649,8 +673,8 @@ Image DPI Info:
           </div>
 
           {/* Word Count Bar Chart */}
-          <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Word Count Analysis</h2>
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Word Count Analysis</h2>
             <div className="h-64">
               <BarChart
                 data={{
@@ -674,19 +698,15 @@ Image DPI Info:
           </div>
 
           {/* Content Distribution Donut Chart */}
-          <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Content Distribution</h2>
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Content Elements</h2>
             <div className="h-64">
               <DonutChart
                 data={{
-                  labels: ["Text", "Figures", "Tables"],
+                  labels: ["Text (Words)", "Figures", "Tables"],
                   datasets: [
                     {
-                      data: [
-                        parsedAnalysis.cleanedWordCount,
-                        parsedAnalysis.figureCount * 100,
-                        parsedAnalysis.tableCount * 50,
-                      ],
+                      data: [parsedAnalysis.cleanedWordCount, parsedAnalysis.figureCount, parsedAnalysis.tableCount],
                       backgroundColor: [
                         "rgba(59, 130, 246, 0.6)",
                         "rgba(16, 185, 129, 0.6)",
@@ -705,14 +725,14 @@ Image DPI Info:
         {/* Detailed Analysis */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
           {/* Paper Structure */}
-          <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Paper Structure</h2>
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Paper Structure</h2>
             <div className="space-y-4">
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-blue-600" />
-                <span className="font-medium">Detected Sections:</span>
+                <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                <span className="font-medium text-slate-800 dark:text-slate-100">Detected Sections:</span>
               </div>
-              <ul className="list-disc list-inside space-y-1 text-sm text-slate-600">
+              <ul className="list-disc list-inside space-y-1 text-sm text-slate-600 dark:text-slate-300">
                 {parsedAnalysis.sections.slice(0, 10).map((section, index) => (
                   <li key={index}>{section}</li>
                 ))}
@@ -722,50 +742,54 @@ Image DPI Info:
               </ul>
               <div className="pt-4">
                 <div className="flex items-center gap-2">
-                  <FileImage className="w-5 h-5 text-green-600" />
-                  <span className="font-medium">Figures: {parsedAnalysis.figureCount}</span>
+                  <FileImage className="w-5 h-5 text-green-600 dark:text-green-400" />
+                  <span className="font-medium text-slate-800 dark:text-slate-100">
+                    Figures: {parsedAnalysis.figureCount}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2 mt-2">
-                  <Table className="w-5 h-5 text-amber-600" />
-                  <span className="font-medium">Tables: {parsedAnalysis.tableCount}</span>
+                  <Table className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                  <span className="font-medium text-slate-800 dark:text-slate-100">
+                    Tables: {parsedAnalysis.tableCount}
+                  </span>
                 </div>
               </div>
             </div>
           </div>
 
           {/* Key Issues */}
-          <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Key Issues</h2>
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Key Issues</h2>
             <div className="space-y-4">
-              <div className="p-3 rounded-lg bg-red-50 border border-red-100">
+              <div className="p-3 rounded-lg bg-red-50 dark:bg-red-900/20 border border-red-100 dark:border-red-800">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-red-600" />
-                  <span className="font-medium text-red-800">Low Predicted Tier Score</span>
+                  <AlertTriangle className="w-5 h-5 text-red-600 dark:text-red-400" />
+                  <span className="font-medium text-red-800 dark:text-red-300">Predicted Tier Score</span>
                 </div>
-                <p className="mt-2 text-sm text-red-700">
-                  Predicted Tier: {parsedAnalysis.predictedTier} ({parsedAnalysis.predictedTierScore.toFixed(2)}%). This
-                  requires immediate attention before submission.
+                <p className="mt-2 text-sm text-red-700 dark:text-red-300">
+                  Predicted Tier: {parsedAnalysis.predictedTier} ({parsedAnalysis.predictedTierScore.toFixed(2)}%).
+                  Target: {parsedAnalysis.targetTier} tier standards.
                 </p>
               </div>
 
               {parsedAnalysis.plagiarismScore > 10 && (
-                <div className="p-3 rounded-lg bg-amber-50 border border-amber-100">
+                <div className="p-3 rounded-lg bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-800">
                   <div className="flex items-center gap-2">
-                    <AlertTriangle className="w-5 h-5 text-amber-600" />
-                    <span className="font-medium text-amber-800">Plagiarism Detected</span>
+                    <AlertTriangle className="w-5 h-5 text-amber-600 dark:text-amber-400" />
+                    <span className="font-medium text-amber-800 dark:text-amber-300">Plagiarism Detected</span>
                   </div>
-                  <p className="mt-2 text-sm text-amber-700">
+                  <p className="mt-2 text-sm text-amber-700 dark:text-amber-300">
                     {parsedAnalysis.plagiarismScore.toFixed(1)}% similarity detected. Review and correct all instances.
                   </p>
                 </div>
               )}
 
-              <div className="p-3 rounded-lg bg-blue-50 border border-blue-100">
+              <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-100 dark:border-blue-800">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-5 h-5 text-blue-600" />
-                  <span className="font-medium text-blue-800">Word Count Analysis</span>
+                  <AlertTriangle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                  <span className="font-medium text-blue-800 dark:text-blue-300">Word Count Analysis</span>
                 </div>
-                <p className="mt-2 text-sm text-blue-700">
+                <p className="mt-2 text-sm text-blue-700 dark:text-blue-300">
                   Raw: {parsedAnalysis.rawWordCount.toLocaleString()} vs Cleaned:{" "}
                   {parsedAnalysis.cleanedWordCount.toLocaleString()}. Content reduction detected.
                 </p>
@@ -774,32 +798,32 @@ Image DPI Info:
           </div>
 
           {/* Recommendations */}
-          <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Recommendations</h2>
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">Recommendations</h2>
             <div className="space-y-4">
-              <div className="p-3 rounded-lg bg-green-50 border border-green-100">
-                <p className="text-sm text-green-800">
+              <div className="p-3 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-800">
+                <p className="text-sm text-green-800 dark:text-green-300">
                   <span className="font-medium">Improve Content Quality:</span> Focus on improving the predicted tier
                   score by enhancing methodology and discussion sections.
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-green-50 border border-green-100">
-                <p className="text-sm text-green-800">
+              <div className="p-3 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-800">
+                <p className="text-sm text-green-800 dark:text-green-300">
                   <span className="font-medium">Address Plagiarism:</span> Review all flagged content and ensure proper
                   citations are in place.
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-green-50 border border-green-100">
-                <p className="text-sm text-green-800">
+              <div className="p-3 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-800">
+                <p className="text-sm text-green-800 dark:text-green-300">
                   <span className="font-medium">Enhance Structure:</span> Strengthen the paper structure and ensure all
                   sections flow logically.
                 </p>
               </div>
 
-              <div className="p-3 rounded-lg bg-green-50 border border-green-100">
-                <p className="text-sm text-green-800">
+              <div className="p-3 rounded-lg bg-green-50 dark:bg-green-900/20 border border-green-100 dark:border-green-800">
+                <p className="text-sm text-green-800 dark:text-green-300">
                   <span className="font-medium">Grammar Check:</span> Conduct thorough proofreading to address all
                   grammar issues.
                 </p>
@@ -810,20 +834,24 @@ Image DPI Info:
 
         {/* ZIP File Analysis (if present) */}
         {parsedAnalysis.hasZipFile && parsedAnalysis.zipAnalysis && (
-          <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6 mb-8">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Supplementary Materials Analysis</h2>
-            <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
-              <pre className="text-sm text-slate-800 whitespace-pre-wrap">{parsedAnalysis.zipAnalysis}</pre>
+          <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6 mb-8">
+            <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100 mb-4">
+              Supplementary Materials Analysis
+            </h2>
+            <div className="bg-slate-50 dark:bg-slate-700 rounded-lg p-4 border border-slate-200 dark:border-slate-600">
+              <pre className="text-sm text-slate-800 dark:text-slate-200 whitespace-pre-wrap">
+                {parsedAnalysis.zipAnalysis}
+              </pre>
             </div>
           </div>
         )}
 
         {/* PDF Download Section */}
-        <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-6">
+        <div className="bg-white dark:bg-slate-800 rounded-xl shadow-lg border border-slate-200 dark:border-slate-700 p-6">
           <div className="flex justify-between items-center">
             <div>
-              <h2 className="text-lg font-semibold text-slate-800">Detailed Analysis Report</h2>
-              <p className="text-sm text-slate-600 mt-1">
+              <h2 className="text-lg font-semibold text-slate-800 dark:text-slate-100">Detailed Analysis Report</h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
                 Download the complete PDF report with all analysis details and recommendations.
               </p>
             </div>
