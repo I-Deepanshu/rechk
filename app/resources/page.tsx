@@ -4,7 +4,6 @@ import { useState } from "react"
 import {
   BookOpen,
   FileText,
-  Video,
   Download,
   ExternalLink,
   AlertTriangle,
@@ -80,21 +79,26 @@ export default function Resources() {
       description: "Standard template for scientific research papers",
       format: "DOCX",
       category: "Science",
+      url: "https://docs.google.com/document/d/19sykpbNLlmyATD6Oz7MJL8C2Nrbua_Pt/edit?usp=sharing&ouid=107835245011298035935&rtpof=true&sd=true",
     },
     {
       title: "Research Paper Template - Humanities",
       description: "Template optimized for humanities research",
       format: "DOCX",
       category: "Humanities",
+      url: "https://docs.google.com/document/d/1CvtpL5xIcAyYvUcB2L8aL0R99TezyQMK/edit?usp=sharing&ouid=107835245011298035935&rtpof=true&sd=true",
     },
     {
       title: "Literature Review Template",
       description: "Structured template for comprehensive literature reviews",
       format: "DOCX",
       category: "General",
+      url: "https://drive.google.com/file/d/1u1AYLBzohz20MqPrx19AmcBxIaHJURzG/view?usp=sharing",
     },
   ]
 
+  // Video tutorials section is commented out as requested
+  /*
   const videos = [
     {
       title: "RECHK Platform Overview",
@@ -115,6 +119,7 @@ export default function Resources() {
       category: "Educational",
     },
   ]
+  */
 
   const journals = {
     Q1: [
@@ -878,16 +883,22 @@ export default function Resources() {
                 </div>
                 <h3 className="text-lg font-semibold text-slate-800 mb-2">{template.title}</h3>
                 <p className="text-slate-600 mb-4">{template.description}</p>
-                <button className="inline-flex items-center text-green-600 hover:text-green-700 font-medium">
+                <a
+                  href={template.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center text-green-600 hover:text-green-700 font-medium"
+                >
                   <Download className="h-4 w-4 mr-1" />
                   Download Template
-                </button>
+                </a>
               </div>
             ))}
           </div>
         </section>
 
-        {/* Video Tutorials Section */}
+        {/* Video Tutorials Section - Commented out as requested */}
+        {/* 
         <section className="mb-16">
           <h2 className="text-2xl font-bold text-slate-800 mb-6 flex items-center">
             <Video className="h-6 w-6 mr-2 text-purple-600" />
@@ -920,6 +931,7 @@ export default function Resources() {
             ))}
           </div>
         </section>
+        */}
 
         {/* FAQ Section */}
         <section>
