@@ -118,7 +118,7 @@ export default function BlogPage() {
   const regularPosts = blogPosts.slice(1)
 
   return (
-    <div className="container mx-auto px-4 py-16 bg-white dark:bg-slate-900 min-h-screen">
+    <div className="container mx-auto px-4 py-16 bg-slate-50 dark:bg-slate-900 min-h-screen">
       <div className="text-center mb-16">
         <h1 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
           RECHK Blog
@@ -130,7 +130,7 @@ export default function BlogPage() {
 
       {/* Featured Post */}
       <div className="mb-20">
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-3xl overflow-hidden shadow-xl border border-blue-100 dark:border-blue-800">
+        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900/30 dark:to-indigo-900/30 rounded-3xl overflow-hidden shadow-xl border border-blue-100 dark:border-blue-800">
           <div className="grid lg:grid-cols-2 gap-8">
             <div className="relative h-80 lg:h-full">
               <Image
