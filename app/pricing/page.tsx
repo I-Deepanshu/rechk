@@ -6,7 +6,7 @@ import { useState } from "react"
 import { useRouter } from "next/navigation"
 import { useAuth } from "@/context/auth-context"
 import { useCredits } from "@/context/credit-context"
-import { Check, Star, Zap, Crown, Building, ArrowRight, CreditCard } from "lucide-react"
+import { Check, Star, Zap, Crown, Building, ArrowRight, CreditCard, ChevronDown, ChevronUp } from "lucide-react"
 
 interface PricingPlan {
   id: string
@@ -26,6 +26,15 @@ export default function PricingPage() {
   const { isAuthenticated } = useAuth()
   const { addCredits } = useCredits()
   const [loading, setLoading] = useState<string | null>(null)
+  const [expandedFaq, setExpandedFaq] = useState<string | null>(null)
+
+  const toggleFaq = (id: string) => {
+    if (expandedFaq === id) {
+      setExpandedFaq(null)
+    } else {
+      setExpandedFaq(id)
+    }
+  }
 
   const plans: PricingPlan[] = [
     {
@@ -110,6 +119,33 @@ export default function PricingPage() {
         "Custom branding",
         "Volume discounts",
       ],
+    },
+  ]
+
+  const faqs = [
+    {
+      id: "credits",
+      question: "How do credits work?",
+      answer:
+        "Each research paper analysis costs 1 credit. If you include supplementary materials (ZIP files), it costs 1.5 credits total. Credits never expire and can be used anytime.",
+    },
+    {
+      id: "dpi-support",
+      question: "What's included in DPI support?",
+      answer:
+        "DPI support analyzes images, figures, and supplementary materials in your ZIP files, providing detailed insights about image quality and formatting.",
+    },
+    {
+      id: "upgrade",
+      question: "Can I upgrade my plan?",
+      answer:
+        "Yes! You can purchase additional credits anytime. All credits are added to your account and can be used together regardless of which plan you purchased.",
+    },
+    {
+      id: "refund",
+      question: "Is there a refund policy?",
+      answer:
+        "We offer a 7-day money-back guarantee for unused credits. If our analysis fails due to technical issues, credits are automatically refunded.",
     },
   ]
 
@@ -208,13 +244,13 @@ export default function PricingPage() {
             <div
               key={plan.id}
               className={`relative bg-white rounded-2xl shadow-xl border-2 transition-all duration-300 hover:shadow-2xl hover:scale-105 ${
-                plan.popular ? "border-blue-500" : "border-slate-200"
+                plan.popular ? "border-blue-500 mt-3" : "border-slate-200"
               }`}
             >
               {plan.popular && (
-                <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
-                  <span className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-4 py-2 rounded-full text-sm font-semibold shadow-lg">
-                    Most Popular
+                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 z-10">
+                  <span className="bg-gradient-to-r from-blue-500 to-blue-600 text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow-lg whitespace-nowrap">
+                    ⭐ Most Popular
                   </span>
                 </div>
               )}
@@ -304,35 +340,23 @@ export default function PricingPage() {
         {/* FAQ Section */}
         <div className="bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
           <h2 className="text-2xl font-bold text-slate-800 mb-8 text-center">Frequently Asked Questions</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-2">How do credits work?</h3>
-              <p className="text-slate-600 text-sm">
-                Each research paper analysis costs 1 credit. If you include supplementary materials (ZIP files), it
-                costs 1.5 credits total. Credits never expire and can be used anytime.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-2">What's included in DPI support?</h3>
-              <p className="text-slate-600 text-sm">
-                DPI support analyzes images, figures, and supplementary materials in your ZIP files, providing detailed
-                insights about image quality and formatting.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-2">Can I upgrade my plan?</h3>
-              <p className="text-slate-600 text-sm">
-                Yes! You can purchase additional credits anytime. All credits are added to your account and can be used
-                together regardless of which plan you purchased.
-              </p>
-            </div>
-            <div>
-              <h3 className="text-lg font-semibold text-slate-800 mb-2">Is there a refund policy?</h3>
-              <p className="text-slate-600 text-sm">
-                If our analysis fails due to technical issues,
-                credits are automatically refunded.
-              </p>
-            </div>
+          <div className="space-y-4">
+            {faqs.map((faq) => (
+              <div key={faq.id} className="border-b border-slate-100 last:border-b-0 pb-4 last:pb-0">
+                <button
+                  className="w-full flex items-center justify-between py-2 text-left"
+                  onClick={() => toggleFaq(faq.id)}
+                >
+                  <h3 className="text-lg font-semibold text-slate-800">{faq.question}</h3>
+                  {expandedFaq === faq.id ? (
+                    <ChevronUp className="h-5 w-5 text-slate-600 flex-shrink-0" />
+                  ) : (
+                    <ChevronDown className="h-5 w-5 text-slate-600 flex-shrink-0" />
+                  )}
+                </button>
+                {expandedFaq === faq.id && <p className="text-slate-600 pt-2 pb-1">{faq.answer}</p>}
+              </div>
+            ))}
           </div>
         </div>
 

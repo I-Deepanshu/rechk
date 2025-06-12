@@ -81,11 +81,6 @@ export default function Header() {
                 }`}
               >
                 {item.name}
-                {item.name === "Pricing" && (
-                  <span className="absolute -top-1 -right-1 bg-gradient-to-r from-orange-400 to-red-500 text-white text-xs px-1.5 py-0.5 rounded-full font-bold">
-                    NEW
-                  </span>
-                )}
               </Link>
             ))}
           </div>
