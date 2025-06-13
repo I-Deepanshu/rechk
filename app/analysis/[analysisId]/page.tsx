@@ -124,8 +124,8 @@ export default function Analysis({ params }: { params: { analysisId: string } })
 
         console.log("API Response received:", result)
 
-        if (result.error) {
-          throw new Error(result.error)
+        if (!result) {
+          throw new Error("Something went wrong")
         }
 
         // Clean up the temporary file storage
