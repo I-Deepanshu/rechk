@@ -1,10 +1,8 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
-import { sendMail } from '@/lib/mail';
 import { z } from 'zod';
+import { prisma } from '@/lib/prisma';
+import { sendMail } from '@/lib/mail';
 import { randomBytes } from 'crypto';
-
-const prisma = new PrismaClient();
 
 export async function POST(req: Request) {
   try {

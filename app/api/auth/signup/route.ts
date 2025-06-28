@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient, PlanType } from '@prisma/client';
-import bcrypt from 'bcryptjs';
-import { signJwt } from '@/lib/jwt';
-import { cookies } from 'next/headers';
 import { z } from 'zod';
-
-const prisma = new PrismaClient();
+import bcrypt from 'bcryptjs';
+import { prisma } from '@/lib/prisma';
+import { PlanType } from '@prisma/client';
+import { signJwt } from '@/lib/jwt';
+import { sendMail } from '@/lib/mail';
+import { cookies } from 'next/headers';
+import { randomBytes } from 'crypto';
 
 // Simple in-memory rate limiter (replace with Redis or similar in prod)
 const signupAttempts: Record<string, { count: number; lastAttempt: number }> = {};

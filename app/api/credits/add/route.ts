@@ -1,9 +1,8 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient, PlanType } from '@prisma/client';
 import { cookies } from 'next/headers';
 import { verifyJwt } from '@/lib/jwt';
-
-const prisma = new PrismaClient();
+import { prisma } from '@/lib/prisma';
+import { PlanType } from '@prisma/client';
 
 export async function POST(req: Request) {
   try {

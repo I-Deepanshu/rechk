@@ -1,11 +1,9 @@
 import { NextResponse } from 'next/server';
-import { PrismaClient } from '@prisma/client';
+import { z } from 'zod';
 import bcrypt from 'bcryptjs';
+import { prisma } from '@/lib/prisma';
 import { signJwt } from '@/lib/jwt';
 import { cookies } from 'next/headers';
-import { z } from 'zod';
-
-const prisma = new PrismaClient();
 
 // Simple in-memory rate limiter (replace with Redis or similar in prod)
 const loginAttempts: Record<string, { count: number; lastAttempt: number }> = {};
