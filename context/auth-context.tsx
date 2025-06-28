@@ -1,20 +1,29 @@
-"use client"
+'use client';
 
-import { createContext, useContext, useState, useEffect, type ReactNode } from "react"
+import { signIn } from 'next-auth/react';
+import {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  type ReactNode,
+} from 'react';
 
 interface User {
-  uid: string
-  displayName: string | null
-  email: string | null
-  photoURL: string | null
+  id: string;
+  displayName: string | null;
+  email: string | null;
+  avatarUrl: string | null;
 }
 
 interface AuthContextType {
-  isAuthenticated: boolean
-  user: User | null
-  login: (email?: string, password?: string) => Promise<void>
-  signup: (name: string, email: string, password: string) => Promise<void>
-  logout: () => Promise<void>
+  isAuthenticated: boolean;
+  user: User | null;
+  login: (email?: string, password?: string) => Promise<void>;
+  signup: (name: string, email: string, password: string) => Promise<void>;
+  logout: () => Promise<void>;
+  googleLogin: () => Promise<void>;
+  fetchMe: () => Promise<void>;
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -23,92 +32,109 @@ const AuthContext = createContext<AuthContextType>({
   login: async () => {},
   signup: async () => {},
   logout: async () => {},
-})
+  googleLogin: async () => {},
+  fetchMe: async () => {},
+});
 
 export function useAuth() {
-  return useContext(AuthContext)
+  return useContext(AuthContext);
 }
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null)
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [loading, setLoading] = useState(true)
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [loading, setLoading] = useState(true);
+
+  // Fetch user info from backend/session
+  const fetchMe = async () => {
+    try {
+      const res = await fetch('/api/auth/me', { credentials: 'include' });
+      if (res.ok) {
+        const data = await res.json();
+        setUser(data.user);
+        setIsAuthenticated(true);
+      } else {
+        setUser(null);
+        setIsAuthenticated(false);
+      }
+    } catch (error) {
+      setUser(null);
+      setIsAuthenticated(false);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    // Check if user is already logged in (e.g., from localStorage)
-    const storedUser = localStorage.getItem("rechk_user")
-    if (storedUser) {
-      try {
-        const parsedUser = JSON.parse(storedUser)
-        setUser(parsedUser)
-        setIsAuthenticated(true)
-      } catch (error) {
-        console.error("Error parsing stored user:", error)
-        localStorage.removeItem("rechk_user")
-      }
-    }
-    setLoading(false)
-  }, [])
+    fetchMe();
+  }, []);
 
   const login = async (email?: string, password?: string) => {
-    // In a real app, this would use Firebase or another auth provider
-    // For demo purposes, we'll simulate a successful login
     try {
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 1000))
+      if (!email || !password)
+        throw new Error('Email and password are required');
 
-      const mockUser = {
-        uid: "user_" + Math.random().toString(36).substring(2, 15),
-        displayName: "John Doe",
-        email: email || "john.doe@example.com",
-        photoURL: "https://ui-avatars.com/api/?name=John+Doe&background=0D8ABC&color=fff",
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+        credentials: 'include',
+      });
+
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'Login failed');
       }
 
-      setUser(mockUser)
-      setIsAuthenticated(true)
-      localStorage.setItem("rechk_user", JSON.stringify(mockUser))
+      await fetchMe();
     } catch (error) {
-      console.error("Login error:", error)
-      throw error
+      console.error('Login error:', error);
+      throw error;
     }
-  }
+  };
+
+  const googleLogin = async () => {
+    try {
+      await signIn('google', {
+        callbackUrl: '/dashboard',
+      });
+    } catch (error) {
+      console.error('Google login error:', error);
+      throw error;
+    }
+  };
 
   const signup = async (name: string, email: string, password: string) => {
-    // In a real app, this would use Firebase or another auth provider
-    // For demo purposes, we'll simulate a successful signup
     try {
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 1000))
+      const res = await fetch('/api/auth/signup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password }),
+        credentials: 'include',
+      });
 
-      const mockUser = {
-        uid: "user_" + Math.random().toString(36).substring(2, 15),
-        displayName: name,
-        email: email,
-        photoURL: `https://ui-avatars.com/api/?name=${encodeURIComponent(name)}&background=0D8ABC&color=fff`,
-      }
+      const data = await res.json();
 
-      setUser(mockUser)
-      setIsAuthenticated(true)
-      localStorage.setItem("rechk_user", JSON.stringify(mockUser))
+      if (!res.ok) throw new Error(data.error || 'Signup failed');
+
+      await fetchMe();
     } catch (error) {
-      console.error("Signup error:", error)
-      throw error
+      console.error('Signup error:', error);
+      throw error;
     }
-  }
+  };
 
   const logout = async () => {
     try {
-      // Simulate API call delay
-      await new Promise((resolve) => setTimeout(resolve, 500))
-
-      setUser(null)
-      setIsAuthenticated(false)
-      localStorage.removeItem("rechk_user")
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'include' });
+      setUser(null);
+      setIsAuthenticated(false);
     } catch (error) {
-      console.error("Logout error:", error)
-      throw error
+      console.error('Logout error:', error);
+      throw error;
     }
-  }
+  };
 
   const value = {
     isAuthenticated,
@@ -116,7 +142,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     login,
     signup,
     logout,
-  }
+    googleLogin,
+    fetchMe,
+  };
 
-  return <AuthContext.Provider value={value}>{!loading && children}</AuthContext.Provider>
+  return (
+    <AuthContext.Provider value={value}>
+      {!loading && children}
+    </AuthContext.Provider>
+  );
 }

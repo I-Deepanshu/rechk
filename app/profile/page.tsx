@@ -93,13 +93,13 @@ export default function ProfilePage() {
     }
 
     if (user) {
-      const savedPublications = localStorage.getItem(`publications_${user.uid}`)
-      const savedProjects = localStorage.getItem(`projects_${user.uid}`)
-      const savedAchievements = localStorage.getItem(`achievements_${user.uid}`)
-      const savedResearchInterests = localStorage.getItem(`researchInterests_${user.uid}`)
-      const savedSkills = localStorage.getItem(`skills_${user.uid}`)
-      const savedProfileImage = localStorage.getItem(`profileImage_${user.uid}`)
-      const savedPrivacySettings = localStorage.getItem(`privacySettings_${user.uid}`)
+      const savedPublications = localStorage.getItem(`publications_${user.id}`)
+      const savedProjects = localStorage.getItem(`projects_${user.id}`)
+      const savedAchievements = localStorage.getItem(`achievements_${user.id}`)
+      const savedResearchInterests = localStorage.getItem(`researchInterests_${user.id}`)
+      const savedSkills = localStorage.getItem(`skills_${user.id}`)
+      const savedProfileImage = localStorage.getItem(`profileImage_${user.id}`)
+      const savedPrivacySettings = localStorage.getItem(`privacySettings_${user.id}`)
 
       if (savedProfileImage) {
         setImagePreview(savedProfileImage)
@@ -108,14 +108,14 @@ export default function ProfilePage() {
       const profileDataObj = {
         displayName: user.displayName || "",
         email: user.email || "",
-        institution: localStorage.getItem(`institution_${user.uid}`) || "",
-        researchField: localStorage.getItem(`researchField_${user.uid}`) || "",
-        bio: localStorage.getItem(`bio_${user.uid}`) || "",
-        orcidId: localStorage.getItem(`orcidId_${user.uid}`) || "",
-        githubUsername: localStorage.getItem(`githubUsername_${user.uid}`) || "",
-        googleScholarId: localStorage.getItem(`googleScholarId_${user.uid}`) || "",
-        position: localStorage.getItem(`position_${user.uid}`) || "",
-        education: localStorage.getItem(`education_${user.uid}`) || "",
+        institution: localStorage.getItem(`institution_${user.id}`) || "",
+        researchField: localStorage.getItem(`researchField_${user.id}`) || "",
+        bio: localStorage.getItem(`bio_${user.id}`) || "",
+        orcidId: localStorage.getItem(`orcidId_${user.id}`) || "",
+        githubUsername: localStorage.getItem(`githubUsername_${user.id}`) || "",
+        googleScholarId: localStorage.getItem(`googleScholarId_${user.id}`) || "",
+        position: localStorage.getItem(`position_${user.id}`) || "",
+        education: localStorage.getItem(`education_${user.id}`) || "",
         researchInterests: savedResearchInterests ? JSON.parse(savedResearchInterests) : [],
         skills: savedSkills ? JSON.parse(savedSkills) : [],
         achievements: savedAchievements ? JSON.parse(savedAchievements) : [],
@@ -135,7 +135,7 @@ export default function ProfilePage() {
 
       // Generate share URL
       const baseUrl = window.location.origin
-      setShareUrl(`${baseUrl}/profile/${user.uid}`)
+      setShareUrl(`${baseUrl}/profile/${user.id}`)
     }
   }, [isAuthenticated, user, router])
 
@@ -156,7 +156,7 @@ export default function ProfilePage() {
       !!data.orcidId,
       !!data.githubUsername,
       !!data.googleScholarId,
-      !!(user?.photoURL || localStorage.getItem(`profileImage_${user?.uid}`)),
+      !!(user?.avatarUrl || localStorage.getItem(`profileImage_${user?.id}`)),
     ]
 
     // Calculate percentage
@@ -175,20 +175,20 @@ export default function ProfilePage() {
     }
 
     // Save profile data to localStorage
-    localStorage.setItem(`institution_${user.uid}`, profileData.institution)
-    localStorage.setItem(`researchField_${user.uid}`, profileData.researchField)
-    localStorage.setItem(`bio_${user.uid}`, profileData.bio)
-    localStorage.setItem(`orcidId_${user.uid}`, profileData.orcidId)
-    localStorage.setItem(`githubUsername_${user.uid}`, profileData.githubUsername)
-    localStorage.setItem(`googleScholarId_${user.uid}`, profileData.googleScholarId)
-    localStorage.setItem(`position_${user.uid}`, profileData.position)
-    localStorage.setItem(`education_${user.uid}`, profileData.education)
-    localStorage.setItem(`researchInterests_${user.uid}`, JSON.stringify(profileData.researchInterests))
-    localStorage.setItem(`skills_${user.uid}`, JSON.stringify(profileData.skills))
-    localStorage.setItem(`publications_${user.uid}`, JSON.stringify(profileData.publications))
-    localStorage.setItem(`projects_${user.uid}`, JSON.stringify(profileData.projects))
-    localStorage.setItem(`achievements_${user.uid}`, JSON.stringify(profileData.achievements))
-    localStorage.setItem(`privacySettings_${user.uid}`, JSON.stringify(profileData.privacySettings))
+    localStorage.setItem(`institution_${user.id}`, profileData.institution)
+    localStorage.setItem(`researchField_${user.id}`, profileData.researchField)
+    localStorage.setItem(`bio_${user.id}`, profileData.bio)
+    localStorage.setItem(`orcidId_${user.id}`, profileData.orcidId)
+    localStorage.setItem(`githubUsername_${user.id}`, profileData.githubUsername)
+    localStorage.setItem(`googleScholarId_${user.id}`, profileData.googleScholarId)
+    localStorage.setItem(`position_${user.id}`, profileData.position)
+    localStorage.setItem(`education_${user.id}`, profileData.education)
+    localStorage.setItem(`researchInterests_${user.id}`, JSON.stringify(profileData.researchInterests))
+    localStorage.setItem(`skills_${user.id}`, JSON.stringify(profileData.skills))
+    localStorage.setItem(`publications_${user.id}`, JSON.stringify(profileData.publications))
+    localStorage.setItem(`projects_${user.id}`, JSON.stringify(profileData.projects))
+    localStorage.setItem(`achievements_${user.id}`, JSON.stringify(profileData.achievements))
+    localStorage.setItem(`privacySettings_${user.id}`, JSON.stringify(profileData.privacySettings))
 
     // Recalculate profile completeness
     calculateProfileCompleteness(profileData)
@@ -203,7 +203,7 @@ export default function ProfilePage() {
       publications: [
         ...profileData.publications,
         {
-          id: crypto.randomUUID(),
+          id: crypto.randomUid(),
           title: "",
           authors: "",
           journal: "",
@@ -237,7 +237,7 @@ export default function ProfilePage() {
       projects: [
         ...profileData.projects,
         {
-          id: crypto.randomUUID(),
+          id: crypto.randomUid(),
           title: "",
           description: "",
           year: "",
@@ -268,7 +268,7 @@ export default function ProfilePage() {
       achievements: [
         ...profileData.achievements,
         {
-          id: crypto.randomUUID(),
+          id: crypto.randomUid(),
           title: "",
           year: "",
           description: "",
@@ -352,7 +352,7 @@ export default function ProfilePage() {
 
           // In a real app, you would upload this to storage
           // For now, we'll just store it in localStorage
-          localStorage.setItem(`profileImage_${user.uid}`, imageDataUrl)
+          localStorage.setItem(`profileImage_${user.id}`, imageDataUrl)
 
           // Force a re-render
           setProfileData({ ...profileData })
@@ -368,7 +368,7 @@ export default function ProfilePage() {
   const removeProfileImage = () => {
     if (user) {
       // Remove from localStorage
-      localStorage.removeItem(`profileImage_${user.uid}`)
+      localStorage.removeItem(`profileImage_${user.id}`)
       // Clear preview
       setImagePreview(null)
       // Clear file input
@@ -508,9 +508,9 @@ Generated on ${new Date().toLocaleDateString()}
             {/* Profile Image */}
             <div className="relative">
               <div className="w-32 h-32 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 overflow-hidden">
-                {imagePreview || user.photoURL ? (
+                {imagePreview || user.avatarUrl ? (
                   <Image
-                    src={imagePreview || user.photoURL || "/placeholder.svg"}
+                    src={imagePreview || user.avatarUrl || "/placeholder.svg"}
                     alt={profileData.displayName || "User"}
                     width={128}
                     height={128}
@@ -541,7 +541,7 @@ Generated on ${new Date().toLocaleDateString()}
                     >
                       <Camera className="h-4 w-4" />
                     </button>
-                    {(imagePreview || user.photoURL) && (
+                    {(imagePreview || user.avatarUrl) && (
                       <button
                         onClick={removeProfileImage}
                         className="bg-red-600 text-white p-2 rounded-full hover:bg-red-700 transition-colors"

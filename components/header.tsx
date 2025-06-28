@@ -129,9 +129,9 @@ export default function Header() {
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
                   >
                     <div className="relative h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 overflow-hidden">
-                      {user?.photoURL ? (
+                      {user?.avatarUrl ? (
                         <Image
-                          src={user.photoURL || "/placeholder.svg"}
+                          src={user.avatarUrl || "/placeholder.svg"}
                           alt={user.displayName || "User"}
                           fill
                           className="object-cover"
@@ -301,9 +301,9 @@ export default function Header() {
 
                     <div className="flex items-center gap-4 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
                       <div className="relative h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 overflow-hidden">
-                        {user?.photoURL ? (
+                        {user?.avatarUrl ? (
                           <Image
-                            src={user.photoURL || "/placeholder.svg"}
+                            src={user.avatarUrl || "/placeholder.svg"}
                             alt={user.displayName || "User"}
                             fill
                             className="object-cover"

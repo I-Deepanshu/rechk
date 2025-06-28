@@ -21,10 +21,31 @@ interface PricingPlan {
   features: string[]
 }
 
+/**
+ * Razorpay Checkout script loader
+ */
+function loadRazorpayScript() {
+  return new Promise((resolve) => {
+    if (document.getElementById('razorpay-sdk')) return resolve(true);
+    const script = document.createElement('script');
+    script.id = 'razorpay-sdk';
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
+}
+
+declare global {
+  interface Window {
+    Razorpay?: any;
+  }
+}
+
 export default function PricingPage() {
   const router = useRouter()
-  const { isAuthenticated } = useAuth()
-  const { addCredits } = useCredits()
+  const { isAuthenticated, user } = useAuth()
+  const { addCredits, refreshData } = useCredits()
   const [loading, setLoading] = useState<string | null>(null)
   const [expandedFaq, setExpandedFaq] = useState<string | null>(null)
 
@@ -156,7 +177,6 @@ export default function PricingPage() {
     }
 
     if (plan.id === "institutional") {
-      // Handle institutional plan differently
       window.open("mailto:sales@rechk.com?subject=Institutional Plan Inquiry", "_blank")
       return
     }
@@ -164,35 +184,72 @@ export default function PricingPage() {
     setLoading(plan.id)
 
     try {
-      // Mock Razorpay integration
-      const mockRazorpay = {
-        open: () => {
-          console.log(`Processing payment for ${plan.name} plan`)
-          setTimeout(async () => {
-            try {
-              await addCredits(
-                plan.price,
-                plan.credits,
-                "razorpay",
-                `pay_${Math.random().toString(36).substring(2, 15)}`,
-              )
-
-              // Redirect to dashboard after successful purchase
-              router.push("/dashboard?purchase=success")
-            } catch (error) {
-              console.error("Failed to add credits:", error)
-              alert("Payment successful but failed to add credits. Please contact support.")
-            } finally {
-              setLoading(null)
-            }
-          }, 2000)
-        },
+      await loadRazorpayScript();
+      const res = await fetch("/api/payment/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount: plan.price, currency: 'INR', receipt: `plan_${plan.id}_${Date.now()}` }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.order) {
+        window.alert("Failed to create payment order. Please try again.");
+        setLoading(null);
+        return;
       }
+      const order = data.order;
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        window.alert("Razorpay key is not set in environment variables.");
+        setLoading(null);
+        return;
+      }
+      const options = {
+        key: razorpayKey,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Rechk',
+        description: `${plan.name} Plan Purchase`,
+        order_id: order.id,
+        handler: async function (response: any) {
+          try {
+            // Payment success - add credits immediately for better UX
+            await addCredits(plan.price, plan.credits, "razorpay", response.razorpay_payment_id);
 
-      mockRazorpay.open()
+            // Show success message
+            window.alert(`Payment successful! ${plan.credits} credits have been added to your account.`);
+
+            // Refresh data to ensure UI is updated
+            await refreshData();
+
+            // Redirect to dashboard
+            router.push("/dashboard?purchase=success");
+          } catch (error) {
+            console.error("Error adding credits:", error);
+            window.alert("Payment successful! Credits will be added shortly.");
+            router.push("/dashboard?purchase=success");
+          }
+        },
+        prefill: {
+          name: user?.displayName || '',
+          email: user?.email || '',
+        },
+        notes: {
+          planId: plan.id,
+          credits: plan.credits,
+          userId: user?.id || '',
+        },
+        theme: { color: "#2563eb" },
+      };
+      if (window.Razorpay) {
+        const rzp = new window.Razorpay(options);
+        rzp.open();
+      } else {
+        window.alert("Razorpay SDK failed to load. Please try again later.");
+      }
+      setLoading(null);
     } catch (error) {
-      console.error("Payment error:", error)
-      setLoading(null)
+      console.error("Payment error:", error);
+      setLoading(null);
     }
   }
 

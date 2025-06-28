@@ -253,7 +253,7 @@ Image DPI Info:
         // Call the Gradio API (with fallback to mock data)
         const result = await callGradioAPI(uploadData)
 
-        // Store the analysis result
+        // Store the analysis result in localStorage
         const analysisData = {
           id: analysisId,
           result: result.data,
@@ -266,6 +266,35 @@ Image DPI Info:
         }
 
         localStorage.setItem("rechk_latest_analysis", JSON.stringify(analysisData))
+
+        // Store analysis results in database
+        try {
+          const analysisResults = Array.isArray(result.data) ? result.data[0] : ""
+          const pdfReport = Array.isArray(result.data) && result.data[1] ? result.data[1] : null
+
+          await fetch('/api/analyses', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+              fileName: uploadData.fileName,
+              fileSize: uploadData.fileSize,
+              fileType: uploadData.fileType,
+              targetTier: uploadData.targetTier,
+              hasZipFile: uploadData.hasZipFile,
+              zipFileName: uploadData.zipFileName,
+              zipFileSize: uploadData.zipFileSize,
+              zipFileType: uploadData.zipFileType,
+              creditsUsed: uploadData.creditsUsed,
+              analysisResults: analysisResults,
+              pdfReportUrl: pdfReport?.url,
+              pdfReportName: pdfReport?.orig_name,
+            }),
+          })
+        } catch (dbError) {
+          console.error('Failed to store analysis in database:', dbError)
+          // Continue with the flow even if database storage fails
+        }
 
         // Process the results
         const analysisResults = Array.isArray(result.data) ? result.data[0] : ""

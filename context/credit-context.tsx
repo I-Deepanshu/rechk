@@ -70,28 +70,18 @@ export function CreditProvider({ children }: { children: ReactNode }) {
   const loadUserData = async () => {
     try {
       setLoading(true)
-
-      // Load credits from localStorage (in real app, this would be from API)
-      const storedCredits = localStorage.getItem(`credits_${user?.uid}`)
-      const userCredits = storedCredits ? Number.parseInt(storedCredits) : 2 // 2 free trial credits
-
-      // Load transactions
-      const storedTransactions = localStorage.getItem(`transactions_${user?.uid}`)
-      const userTransactions = storedTransactions ? JSON.parse(storedTransactions) : []
-
-      // Load analyses
-      const storedAnalyses = localStorage.getItem(`analyses_${user?.uid}`)
-      const userAnalyses = storedAnalyses ? JSON.parse(storedAnalyses) : []
-
-      setCredits(userCredits)
-      setTransactions(userTransactions)
-      setAnalyses(userAnalyses)
-
-      // Give free credits on first signup
-      if (!storedCredits) {
-        localStorage.setItem(`credits_${user?.uid}`, "2")
-        setCredits(2)
-      }
+      // Fetch credits and transactions from backend API
+      const [creditsRes, transactionsRes, analysesRes] = await Promise.all([
+        fetch('/api/credits', { credentials: 'include' }),
+        fetch('/api/transactions', { credentials: 'include' }),
+        fetch('/api/analyses', { credentials: 'include' }),
+      ])
+      const creditsData = creditsRes.ok ? await creditsRes.json() : { credits: 0 }
+      const transactionsData = transactionsRes.ok ? await transactionsRes.json() : { transactions: [] }
+      const analysesData = analysesRes.ok ? await analysesRes.json() : { analyses: [] }
+      setCredits(creditsData.credits || 0)
+      setTransactions(transactionsData.transactions || [])
+      setAnalyses(analysesData.analyses || [])
     } catch (error) {
       console.error("Error loading user data:", error)
     } finally {
@@ -106,30 +96,15 @@ export function CreditProvider({ children }: { children: ReactNode }) {
     transactionId: string,
   ) => {
     if (!user) return
-
     try {
-      const newCredits = credits + creditsToAdd
-      const transaction: Transaction = {
-        id: `txn_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`,
-        userId: user.uid,
-        creditsAdded: creditsToAdd,
-        amountPaid: amount,
-        gatewayUsed: gateway,
-        dateTime: new Date().toISOString(),
-        status: "completed",
-        transactionId,
-      }
-
-      // Update credits
-      setCredits(newCredits)
-      localStorage.setItem(`credits_${user.uid}`, newCredits.toString())
-
-      // Add transaction
-      const updatedTransactions = [transaction, ...transactions]
-      setTransactions(updatedTransactions)
-      localStorage.setItem(`transactions_${user.uid}`, JSON.stringify(updatedTransactions))
-
-      console.log("Credits added successfully:", { creditsToAdd, newTotal: newCredits })
+      // Call backend API to add credits and record transaction
+      await fetch('/api/credits/add', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ amount, creditsToAdd, gateway, transactionId }),
+      })
+      await loadUserData()
     } catch (error) {
       console.error("Error adding credits:", error)
       throw error
@@ -138,30 +113,19 @@ export function CreditProvider({ children }: { children: ReactNode }) {
 
   const deductCredits = async (amount: number, analysisData: Omit<Analysis, "id" | "timestamp">): Promise<boolean> => {
     if (!user) return false
-
     if (credits < amount) {
       return false // Insufficient credits
     }
-
     try {
-      const newCredits = credits - amount
-      const analysis: Analysis = {
-        ...analysisData,
-        id: `analysis_${Date.now()}_${Math.random().toString(36).substring(2, 15)}`,
-        timestamp: new Date().toISOString(),
-        creditsUsed: amount,
-      }
-
-      // Update credits
-      setCredits(newCredits)
-      localStorage.setItem(`credits_${user.uid}`, newCredits.toString())
-
-      // Add analysis record
-      const updatedAnalyses = [analysis, ...analyses]
-      setAnalyses(updatedAnalyses)
-      localStorage.setItem(`analyses_${user.uid}`, JSON.stringify(updatedAnalyses))
-
-      console.log("Credits deducted successfully:", { amount, newTotal: newCredits })
+      // Call backend API to deduct credits and record analysis
+      const res = await fetch('/api/credits/deduct', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'include',
+        body: JSON.stringify({ amount, analysisData }),
+      })
+      if (!res.ok) return false
+      await loadUserData()
       return true
     } catch (error) {
       console.error("Error deducting credits:", error)
