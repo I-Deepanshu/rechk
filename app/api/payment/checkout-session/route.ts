@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { stripe } from '@/lib/stripe';
+import { getStripe } from '@/lib/stripe';
 
 export async function POST(req: Request) {
   try {
@@ -8,6 +8,7 @@ export async function POST(req: Request) {
     const userId = req.headers.get('x-user-id'); // placeholder
     if (!userId) return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
 
+    const stripe = getStripe();
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       mode: 'payment',

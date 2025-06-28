@@ -1,12 +1,13 @@
 import nodemailer from 'nodemailer';
 
-const globalForTransporter = globalThis as unknown as {
-  transporter: nodemailer.Transporter | undefined
-}
+let transporterInstance: nodemailer.Transporter | null = null;
 
 const getTransporter = () => {
-  if (!globalForTransporter.transporter) {
-    globalForTransporter.transporter = nodemailer.createTransport({
+  if (!transporterInstance) {
+    if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+      throw new Error('SMTP configuration is incomplete');
+    }
+    transporterInstance = nodemailer.createTransport({
       host: process.env.SMTP_HOST,
       port: Number(process.env.SMTP_PORT) || 587,
       secure: process.env.SMTP_SECURE === 'true',
@@ -16,7 +17,7 @@ const getTransporter = () => {
       },
     });
   }
-  return globalForTransporter.transporter!;
+  return transporterInstance;
 }
 
 export async function sendMail({ to, subject, html }: { to: string; subject: string; html: string }) {
