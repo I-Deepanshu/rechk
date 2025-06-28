@@ -1,3 +1,9 @@
 import Stripe from 'stripe';
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string);
+const globalForStripe = globalThis as unknown as {
+  stripe: Stripe | undefined
+}
+
+export const stripe = globalForStripe.stripe ?? new Stripe(process.env.STRIPE_SECRET_KEY as string)
+
+if (process.env.NODE_ENV !== 'production') globalForStripe.stripe = stripe

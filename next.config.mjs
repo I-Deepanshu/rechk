@@ -21,7 +21,7 @@ const nextConfig = {
       }
     }
 
-    // Mark @gradio/client as external for server components
+    // Mark external services as external for server components
     if (isServer) {
       config.externals = [...(config.externals || []), '@gradio/client']
     }
@@ -40,7 +40,7 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // Ensure Prisma client is generated during build
+  // Ensure external services are properly handled during build
   onDemandEntries: {
     maxInactiveAge: 25 * 1000,
     pagesBufferLength: 2,

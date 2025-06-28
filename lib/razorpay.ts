@@ -1,6 +1,12 @@
 import Razorpay from 'razorpay';
 
-export const razorpay = new Razorpay({
+const globalForRazorpay = globalThis as unknown as {
+  razorpay: Razorpay | undefined
+}
+
+export const razorpay = globalForRazorpay.razorpay ?? new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID as string,
   key_secret: process.env.RAZORPAY_KEY_SECRET as string,
-});
+})
+
+if (process.env.NODE_ENV !== 'production') globalForRazorpay.razorpay = razorpay
