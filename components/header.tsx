@@ -105,23 +105,23 @@ export default function Header() {
             {isAuthenticated ? (
               <>
                 {/* Credits Display */}
-                <div className="flex items-center gap-2 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 px-3 py-2 rounded-lg border border-blue-200 dark:border-blue-700">
+                {/* <div className="flex items-center gap-2 bg-gradient-to-r from-blue-50 to-indigo-50 dark:from-blue-900 dark:to-indigo-900 px-3 py-2 rounded-lg border border-blue-200 dark:border-blue-700">
                   <Coins className="h-4 w-4 text-blue-600 dark:text-blue-400" />
                   <span className="text-sm font-semibold text-blue-700 dark:text-blue-300">{credits}</span>
                   <span className="text-xs text-blue-600 dark:text-blue-400">credits</span>
-                </div>
+                </div> */}
 
-                <Link
+                {/* <Link
                   href="/pricing"
                   className="flex items-center gap-2 bg-gradient-to-r from-green-500 to-emerald-600 text-white px-3 py-2 rounded-lg hover:from-green-600 hover:to-emerald-700 transition-all duration-300 text-sm font-medium"
                 >
                   <CreditCard className="h-4 w-4" />
                   Buy Credits
-                </Link>
+                </Link> */}
 
-                <button className="rounded-full bg-slate-100 dark:bg-slate-800 p-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900 transition-all duration-300">
+                {/* <button className="rounded-full bg-slate-100 dark:bg-slate-800 p-2 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-900 transition-all duration-300">
                   <Bell className="h-5 w-5" />
-                </button>
+                </button> */}
 
                 <div className="relative">
                   <button
@@ -129,9 +129,9 @@ export default function Header() {
                     onClick={() => setUserMenuOpen(!userMenuOpen)}
                   >
                     <div className="relative h-8 w-8 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 overflow-hidden">
-                      {user?.photoURL ? (
+                      {user?.avatarUrl ? (
                         <Image
-                          src={user.photoURL || "/placeholder.svg"}
+                          src={user.avatarUrl || "/placeholder.svg"}
                           alt={user.displayName || "User"}
                           fill
                           className="object-cover"
@@ -301,9 +301,9 @@ export default function Header() {
 
                     <div className="flex items-center gap-4 p-3 bg-slate-50 dark:bg-slate-800 rounded-lg">
                       <div className="relative h-10 w-10 rounded-full bg-gradient-to-br from-blue-500 to-blue-600 overflow-hidden">
-                        {user?.photoURL ? (
+                        {user?.avatarUrl ? (
                           <Image
-                            src={user.photoURL || "/placeholder.svg"}
+                            src={user.avatarUrl || "/placeholder.svg"}
                             alt={user.displayName || "User"}
                             fill
                             className="object-cover"

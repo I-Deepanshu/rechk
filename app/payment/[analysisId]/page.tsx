@@ -2,6 +2,8 @@
 
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
+import { useAuth } from "@/context/auth-context"
+import { useCredits } from "@/context/credit-context"
 import { AlertCircle } from "lucide-react"
 
 interface PaperDetails {
@@ -21,12 +23,27 @@ declare global {
       mainFile: File
       zipFile: File | null
     }
+    Razorpay?: any;
   }
+}
+
+function loadRazorpayScript() {
+  return new Promise((resolve) => {
+    if (document.getElementById('razorpay-sdk')) return resolve(true);
+    const script = document.createElement('script');
+    script.id = 'razorpay-sdk';
+    script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+    script.onload = () => resolve(true);
+    script.onerror = () => resolve(false);
+    document.body.appendChild(script);
+  });
 }
 
 export default function Payment({ params }: { params: { analysisId: string } }) {
   const { analysisId } = params
   const router = useRouter()
+  const { isAuthenticated, user } = useAuth()
+  const { deductCredits, refreshData } = useCredits()
   const [loading, setLoading] = useState(true)
   const [processingPayment, setProcessingPayment] = useState(false)
   const [analyzingPaper, setAnalyzingPaper] = useState(false)
@@ -42,21 +59,13 @@ export default function Payment({ params }: { params: { analysisId: string } }) 
   const [paymentMethod, setPaymentMethod] = useState("card")
   const [error, setError] = useState("")
 
-  // Mock Razorpay object for demonstration
-  const mockRazorpay = {
-    open: () => {
-      console.log("Razorpay payment window would open here")
-      setTimeout(() => {
-        handlePaymentSuccess({
-          razorpay_payment_id: "pay_" + Math.random().toString(36).substring(2, 15),
-          razorpay_order_id: "order_" + Math.random().toString(36).substring(2, 15),
-          razorpay_signature: "sig_" + Math.random().toString(36).substring(2, 15),
-        })
-      }, 2000)
-    },
-  }
-
   useEffect(() => {
+    // Check if user is authenticated
+    if (!isAuthenticated) {
+      router.push("/login?redirect=/payment/" + analysisId);
+      return;
+    }
+
     const storedUpload = localStorage.getItem("rechk_pending_upload")
 
     if (storedUpload) {
@@ -90,26 +99,99 @@ export default function Payment({ params }: { params: { analysisId: string } }) 
       })
       setLoading(false)
     }, 1000)
-  }, [analysisId])
+  }, [analysisId, isAuthenticated, router])
 
   const handlePaymentMethodChange = (method: string) => {
     setPaymentMethod(method)
   }
 
-  const initiatePayment = () => {
-    setProcessingPayment(true)
-    setError("")
+  const initiatePayment = async () => {
+    if (!isAuthenticated) {
+      router.push("/login?redirect=/payment/" + analysisId);
+      return;
+    }
 
-    setTimeout(() => {
-      try {
-        mockRazorpay.open()
-      } catch (err) {
-        console.error("Payment error:", err)
-        setError("Failed to process payment. Please try again.")
-        setProcessingPayment(false)
+    setProcessingPayment(true);
+    setError("");
+    try {
+      await loadRazorpayScript();
+      // Calculate credits needed based on paper details
+      const creditsNeeded = paperDetails.hasZipFile ? 1.5 : 1;
+      const amount = creditsNeeded * 50; // ₹50 per credit
+
+      const res = await fetch("/api/payment/create-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ amount, currency: 'INR', receipt: `analysis_${analysisId}_${Date.now()}` }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.order) {
+        window.alert("Failed to create payment order. Please try again.");
+        setProcessingPayment(false);
+        return;
       }
-    }, 1000)
-  }
+      const order = data.order;
+      const razorpayKey = process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
+      if (!razorpayKey) {
+        window.alert("Razorpay key is not set in environment variables.");
+        setProcessingPayment(false);
+        return;
+      }
+      const options = {
+        key: razorpayKey,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Rechk',
+        description: `Analysis Payment - ${paperDetails.fileName}`,
+        order_id: order.id,
+        handler: async function (response: any) {
+          try {
+            // Payment success - deduct credits and start analysis
+            const success = await deductCredits(creditsNeeded, {
+              fileName: paperDetails.fileName,
+              hasDPI: paperDetails.hasZipFile,
+              creditsUsed: creditsNeeded,
+              status: "processing"
+            });
+
+            if (success) {
+              // Start analysis
+              await handlePaymentSuccess(response);
+            } else {
+              setError("Failed to deduct credits. Please contact support.");
+              setProcessingPayment(false);
+            }
+          } catch (error) {
+            console.error("Error processing payment:", error);
+            setError("Payment successful but analysis failed. Please contact support.");
+            setProcessingPayment(false);
+          }
+        },
+        prefill: {
+          name: user?.displayName || '',
+          email: user?.email || '',
+        },
+        notes: {
+          planId: "single-analysis",
+          credits: creditsNeeded,
+          analysisId,
+          userId: user?.id || '',
+        },
+        theme: { color: "#2563eb" },
+      };
+      if (window.Razorpay) {
+        const rzp = new window.Razorpay(options);
+        rzp.open();
+      } else {
+        window.alert("Razorpay SDK failed to load. Please try again later.");
+      }
+      setProcessingPayment(false);
+    } catch (err) {
+      console.error("Payment error:", err);
+      setError("Failed to process payment. Please try again.");
+      setProcessingPayment(false);
+    }
+  };
 
   const callGradioAPI = async (uploadData: any) => {
     try {
@@ -175,8 +257,9 @@ export default function Payment({ params }: { params: { analysisId: string } }) 
 
       console.log("API Response received:", result)
 
-      if (result.error) {
-        throw new Error(result.error)
+      // Check if result is valid (has data property)
+      if (!result || !result.data) {
+        throw new Error("Invalid response from analysis API")
       }
 
       // Clean up the temporary file storage
@@ -240,6 +323,36 @@ export default function Payment({ params }: { params: { analysisId: string } }) 
         }),
       )
 
+      // Store analysis results in database
+      try {
+        const analysisResults = Array.isArray(result.data) ? result.data[0] : ""
+        const pdfReport = Array.isArray(result.data) && result.data[1] ? result.data[1] : null
+        const creditsNeeded = uploadData.hasZipFile ? 1.5 : 1
+
+        await fetch('/api/analyses', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            fileName: uploadData.fileName,
+            fileSize: uploadData.fileSize,
+            fileType: uploadData.fileType,
+            targetTier: uploadData.targetTier,
+            hasZipFile: uploadData.hasZipFile,
+            zipFileName: uploadData.zipFileName,
+            zipFileSize: uploadData.zipFileSize,
+            zipFileType: uploadData.zipFileType,
+            creditsUsed: creditsNeeded,
+            analysisResults: analysisResults,
+            pdfReportUrl: pdfReport?.url,
+            pdfReportName: pdfReport?.orig_name,
+          }),
+        })
+      } catch (dbError) {
+        console.error('Failed to store analysis in database:', dbError)
+        // Continue with the flow even if database storage fails
+      }
+
       // Clean up temporary storage
       localStorage.removeItem("rechk_pending_upload")
 
@@ -296,7 +409,9 @@ export default function Payment({ params }: { params: { analysisId: string } }) 
             </div>
             <div className="flex justify-between pt-2">
               <span className="text-slate-800 font-medium">Total:</span>
-              <span className="text-lg text-blue-600 font-bold">₹50.00</span>
+              <span className="text-lg text-blue-600 font-bold">
+                ₹{(paperDetails.hasZipFile ? 1.5 : 1) * 50}.00
+              </span>
             </div>
           </div>
         </div>
@@ -476,7 +591,7 @@ export default function Payment({ params }: { params: { analysisId: string } }) 
                 Analyzing Paper...
               </span>
             ) : (
-              "Pay ₹50.00"
+              `Pay ₹${(paperDetails.hasZipFile ? 1.5 : 1) * 50}.00`
             )}
           </button>
         </div>

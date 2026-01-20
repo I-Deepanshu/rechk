@@ -1,0 +1,105 @@
+generator client {
+    provider = "prisma-client-js"
+    // output   = "../dist/prisma/client"
+}
+
+datasource db {
+    provider = "postgresql"
+    url      = env("DATABASE_URL")
+}
+
+model User {
+    id            String        @id @default(cuid())
+    email         String        @unique
+    name          String?
+    avatarUrl     String?
+    passwordHash  String?
+    emailVerified Boolean       @default(false)
+    oauthProvider String?
+    oauthId       String?
+    accessToken   String?
+    refreshToken  String?
+    role          Roles         @default(USER)
+    createdAt     DateTime      @default(now())
+    updatedAt     DateTime      @updatedAt
+    File          File[]
+    Credit        Credit[]
+    Transaction   Transaction[]
+    Analysis      Analysis[]
+    // Email verification and password reset support
+    emailVerificationToken        String?
+    emailVerificationTokenExpires DateTime?
+    passwordResetToken            String?
+    passwordResetTokenExpires     DateTime?
+    @@map("users")
+}
+
+enum Roles {
+    ADMIN
+    USER
+}
+
+model File {
+    id          String   @id @default(cuid())
+    title       String
+    description String?
+    zipUrl      String
+    pdfUrl      String
+    userId      String
+    user        User     @relation(fields: [userId], references: [id])
+    createdAt   DateTime @default(now())
+}
+
+model Credit {
+    id        String    @id @default(cuid())
+    userId    String
+    user      User      @relation(fields: [userId], references: [id])
+    planType  PlanType
+    amount    Int
+    expiresAt DateTime?
+    isActive  Boolean   @default(true)
+    createdAt DateTime  @default(now())
+
+    @@map("credits")
+}
+
+enum PlanType {
+    EXPLORER
+    SCHOLAR
+    SCIENTIST
+}
+
+model Transaction {
+    id         String   @id @default(cuid())
+    userId     String
+    user       User     @relation(fields: [userId], references: [id])
+    planType   PlanType
+    amountPaid Int
+    paymentId  String? // Razorpay Payment ID
+    method     String // e.g. "razorpay", "upi"
+    status     String // "success", "failed"
+    createdAt  DateTime @default(now())
+}
+
+model Analysis {
+    id              String   @id @default(cuid())
+    userId          String
+    user            User     @relation(fields: [userId], references: [id])
+    fileName        String
+    fileSize        Int
+    fileType        String
+    targetTier      String
+    hasZipFile      Boolean  @default(false)
+    zipFileName     String?
+    zipFileSize     Int?
+    zipFileType     String?
+    creditsUsed     Float
+    status          String   @default("processing") // "processing", "completed", "failed"
+    analysisResults String?  // JSON string of analysis results
+    pdfReportUrl    String?
+    pdfReportName   String?
+    createdAt       DateTime @default(now())
+    updatedAt       DateTime @updatedAt
+
+    @@map("analyses")
+}
